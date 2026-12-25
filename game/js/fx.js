@@ -13,6 +13,7 @@ export const CINE={uniforms:{tDiffuse:{value:null},sun:{value:new T.Vector2(.5,.
  if(spd>.01){vec3 a=vec3(0.);float e=smoothstep(.12,.62,length(c*vec2(1.,.8)));for(int i=0;i<8;i++)a+=S(u-c*(float(i)+j)*.012*spd*e);col=mix(col,a/8.,e*min(1.,spd*1.4));}
  if(dof>.01){float b=smoothstep(.2,.5,abs(c.y+.02))*dof*.0065;if(b>.0004){vec3 a=col;for(int i=0;i<10;i++){float g=float(i)*2.399;a+=S(u+vec2(cos(g)/asp,sin(g))*b*sqrt(float(i)/10.));}col=a/11.;}}
  if(ray>.01){vec2 d=(sun-u)*.045;vec2 q=u+d*j;float w=1.;vec3 r=vec3(0.);for(int i=0;i<20;i++){vec3 s=S(q);r+=max(s-.95,0.)*w;w*=.945;q+=d;}col+=min(r*.028,vec3(.9))*ray*vec3(1.,.86,.66);}
+ col=max(col,0.);{float y=dot(col,vec3(.2126,.7152,.0722));col*=clamp(pow(y/.2+.002,.13),.62,1.14);} // film kontrastı: gölgeler tok, ışık parlak
  float l=dot(col,vec3(.2126,.7152,.0722));col=mix(vec3(l),col,1.03);col*=mix(vec3(.95,.99,1.07),vec3(1.03,1.005,.965),clamp(l*1.6,0.,1.)*warm+(1.-warm)*.3);
  col*=1.-dot(c,c)*.62;col+=(h(u*vec2(1313.,771.)+fract(time)*3.)-.5)*.012;gl_FragColor=vec4(max(col,0.),1.);}`};
 // havada süzülen polen / toz
