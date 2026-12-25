@@ -5,6 +5,7 @@
 | 3B motor | three.js r160 | MIT |
 | Işık gölgeleme | n8ao | CC0 |
 | Modeller, dokular | Quaternius, Poly Haven | CC0 |
+| Taranmış kayalar, zemin, duvar, ahşap, saz ve kumaş dokuları | Poly Haven (GitHub aynası: zuujis-cc0) | CC0 |
 | Ağaçlar | ez-tree | MIT |
 | İnsanlar | MakeHuman verisi, Ara 3D | CC0, MIT |
 | Hareketler | CMU Motion Capture | Aşağıdaki not |
