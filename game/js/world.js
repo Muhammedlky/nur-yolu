@@ -59,15 +59,15 @@ export function terrain(h,{size=420,seg=220,tint='#9db86a',dry=0,level=-99,tintB
  const g=new T.PlaneGeometry(size,size,seg,seg).rotateX(-Math.PI/2),p=g.attributes.position;
  for(let i=0;i<p.count;i++){let x=p.getX(i),z=p.getZ(i);const k=.45+.55*Math.max(Math.abs(x),Math.abs(z))/(size/2);x*=k;z*=k;p.setXYZ(i,x,h(x,z),z)}g.computeVertexNormals();
  const m=new T.MeshStandardMaterial({roughness:.95,envMapIntensity:.45});
- m.onBeforeCompile=s=>{m.userData.s=s;Object.assign(s.uniforms,{tG:{value:tex('lawn')},tD:{value:tex('ground')},tS:{value:tex('sand')},tC:{value:tex('cliff')},nG:{value:tex('lawn_h',false)},nD:{value:tex('ground_h',false)},nS:{value:tex('sand_h',false)},nC:{value:tex('cliff_h',false)},tint:{value:new T.Color(tint)},tintB:{value:new T.Color(tintB)},dry:{value:dry},lvl:{value:level}});
+ m.onBeforeCompile=s=>{m.userData.s=s;Object.assign(s.uniforms,{tG:{value:tex('lawn')},tD:{value:tex('ground')},tS:{value:tex('sand')},tC:{value:tex('cliff')},nG:{value:tex('lawn_h',false)},nD:{value:tex('ground_h',false)},nS:{value:tex('sand_h',false)},nC:{value:tex('cliff_h',false)},tint:{value:new T.Color(tint)},tintB:{value:new T.Color(tintB)},dry:{value:dry},lvl:{value:level},kD:FOLD});
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 wP,wN;').replace('#include <begin_vertex>','#include <begin_vertex>\nwP=(modelMatrix*vec4(position,1.)).xyz;wN=normalize(mat3(modelMatrix)*normal);');
   s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-varying vec3 wP,wN;uniform sampler2D tD,tG,tS,tC,nG,nD,nS,nC;vec3 tN;float tH;uniform vec3 tint,tintB;uniform float dry,lvl;
+varying vec3 wP,wN;uniform sampler2D tD,tG,tS,tC,nG,nD,nS,nC;vec3 tN;float tH;uniform vec3 tint,tintB;uniform float dry,lvl,kD;
 float hh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float nn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+vec2(1,1)),f.x),f.y);}
 const mat2 RO=mat2(.8,.6,-.6,.8);
 // iki ölçek + döndürülmüş kopya: tekrar eden desen görünmez
-vec3 two(sampler2D t,vec2 p,float s,float k){return mix(mix(texture2D(t,p/s).rgb,texture2D(t,RO*p/(s*1.31)+.37).rgb,k),texture2D(t,p/(s*4.3)+.61).rgb,.3);}
-vec3 nh(sampler2D t,vec2 p,float s,float k){vec3 a=texture2D(t,p/s).xyz,b=texture2D(t,RO*p/(s*1.31)+.37).xyz;a.xy=a.xy*2.-1.;b.xy=(b.xy*2.-1.)*RO;return mix(a,b,k);}`)
+vec3 two(sampler2D t,vec2 p,float s,float k){if(kD<10.)return mix(texture2D(t,p/s).rgb,texture2D(t,p/(s*4.3)+.61).rgb,.42);return mix(mix(texture2D(t,p/s).rgb,texture2D(t,RO*p/(s*1.31)+.37).rgb,k),texture2D(t,p/(s*4.3)+.61).rgb,.3);}
+vec3 nh(sampler2D t,vec2 p,float s,float k){vec3 a=texture2D(t,p/s).xyz;if(kD<10.){a.xy=a.xy*2.-1.;return a;}vec3 b=texture2D(t,RO*p/(s*1.31)+.37).xyz;a.xy=a.xy*2.-1.;b.xy=(b.xy*2.-1.)*RO;return mix(a,b,k);}`)
   .replace('#include <map_fragment>',`vec3 gn=normalize(wN);float nz=nn(wP.xz*.045)*.65+nn(wP.xz*.21)*.35;
 float kc=smoothstep(.86,.7,gn.y+nz*.08);float ks=clamp(smoothstep(lvl+1.1,lvl+.15,wP.y)+dry*smoothstep(.72-dry*.92,.95-dry*.88,nz),0.,1.)*(1.-kc);
 float rk=smoothstep(.35,.65,nn(wP.xz*.31+3.));float dm=nn(wP.xz*.12+7.)*.6+nn(wP.xz*.5)*.4;
@@ -77,8 +77,8 @@ float wd=smoothstep(-.12,.12,(dm-.6)*1.5+(hD.z-hG.z)*.28)*.88;vec3 hg=mix(hG,hD,
 ks=smoothstep(.0,1.,clamp(ks+(ks*(1.-ks))*2.4*(.55-hg.z),0.,1.));float ck=clamp(kc+kc*(1.-kc)*2.4*(hC.z-.5),0.,1.);
 vec3 hm=mix(mix(hg,hS,ks),hC,ck);tN=hm;tH=hm.z;
 vec3 cg=mix(two(tG,wP.xz,2.6,rk)*2.5,two(tD,wP.xz,3.4,rk)*2.3,wd)*tint*mix(.78,1.2,nz),cs=two(tS,wP.xz,3.,rk)*tintB*4.7;
-vec3 cc=two(tC,cu,11.,rk*.6)*vec3(1.12,1.06,.98)*mix(.82,1.12,nn(vec2(wP.y*.5,wP.x*.02+wP.z*.02)));
-vec3 co=mix(mix(cg,cs,ks),cc,ck);co*=mix(.52,1.22,smoothstep(.08,.8,tH));diffuseColor.rgb*=co*mix(.86,1.1,nn(wP.xz*.9));if(wP.y<lvl+.25)diffuseColor.rgb*=mix(.5,1.,smoothstep(lvl-.4,lvl+.25,wP.y));`)
+vec3 cc=two(tC,cu,11.,rk*.6)*vec3(1.12,1.06,.98)*mix(.82,1.12,ck>0.?nn(vec2(wP.y*.5,wP.x*.02+wP.z*.02)):.5);
+vec3 co=mix(mix(cg,cs,ks),cc,ck);co*=mix(.52,1.22,smoothstep(.08,.8,tH));diffuseColor.rgb*=co*(kD>.5?mix(.86,1.1,nn(wP.xz*.9)):.98);if(wP.y<lvl+.25)diffuseColor.rgb*=mix(.5,1.,smoothstep(lvl-.4,lvl+.25,wP.y));`)
   .replace('#include <normal_fragment_maps>',`float tf=1./(1.+length(vViewPosition)*.018);vec2 tn=tN.xy*mix(1.35,2.,ck)*tf;
 vec3 tw=ck>.5?(abs(gn.x)>abs(gn.z)?vec3(0.,tn.y,tn.x):vec3(tn.x,tn.y,0.)):vec3(tn.x,0.,-tn.y);normal=normalize((viewMatrix*vec4(normalize(gn+tw*.8),0.)).xyz);`)
   .replace('#include <roughnessmap_fragment>',`float roughnessFactor=roughness*mix(1.02,.84,smoothstep(.4,1.,tH));if(wP.y<lvl+.5)roughnessFactor*=mix(.35,1.,smoothstep(lvl-.05,lvl+.5,wP.y));`)};
@@ -110,7 +110,7 @@ T.ShaderChunk.clipping_planes_fragment+='\n#ifdef NEARF\nfloat nfd=length(vViewP
 export const nearFade=(m,d)=>{(m.defines??={}).NEARF=d.toFixed(1);return m};
 // ---- bitkiler ----
 const wind={value:0},windK={value:1};export const setWind=(t,k)=>{wind.value=t;windK.value=k};
-let Q=2;export const setQ=v=>{Q=v};
+let Q=2;export const FOLD={value:16},setQ=v=>{Q=v;FOLD.value=[0,8,16][v]};
 const LEAF={ezLeaf_oak:['ez_oak.png','#c3cf96'],ezLeaf_ash:['ez_ash.png','#c8d2a0'],ezLeaf_pine:['ez_pine.png','#cfd8c4'],ezLeaf_aspen:['ez_aspen.png','#cfd3a4'],PalmFrond:[null,'#6d7c40'],Leaves_NormalTree:['Leaves_NormalTree_C.png','#8fae4e'],Leaves_TwistedTree:['Leaves_TwistedTree_C.png','#8aa552'],Leaves:['Leaves.png','#a9c46a'],Grass:['Grass.png','#93ad52'],Flowers:['Flowers.png','#ffffff'],PalmTree_Leaves:[null,'#5d7038']};
 const matC={};
 function plantMat(n,tint){const k=n+(tint||'');if(matC[k])return matC[k];const b=n.replace(/\.\d+$/,'');let m;if(/^ezBark/.test(b)){const k2='ezb_'+b.slice(7);return matC[k]=new T.MeshStandardMaterial({map:tex(k2),normalMap:tex(k2+'_n',false),color:'#d8ccbd',roughness:.95,envMapIntensity:.45})}if(/^scan_/.test(b)){const r=b.slice(5);return matC[k]=O.wet(new T.MeshStandardMaterial({map:tex(r),normalMap:tex(r+'_n',false),color:tint?new T.Color(tint).lerp(new T.Color('#ffffff'),.55):'#e9dccb',roughness:.92,envMapIntensity:.5}))}if(/^ez_rock/.test(b))return matC[k]=new T.MeshStandardMaterial({map:tex(tint?'cliff':'stone'),color:tint||'#ffffff',roughness:.95,envMapIntensity:.45});
@@ -144,12 +144,17 @@ function plantsX(name,list,{shadow=true,tint=null}={}){const N=NAT[name],g=new T
 // ---- yapılar ----
 export const mats={};const M=(k,o)=>mats[k]??=(m=>k=='dark'?O.glow(m):O.detail(m))(new T.MeshStandardMaterial(o));
 const box=(w,h,d,m,x=0,y=0,z=0)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;return o};
-const uvBox=(w,h,d,s)=>{const g=new T.BoxGeometry(w,h,d),u=g.attributes.uv,n=g.attributes.normal;for(let i=0;i<u.count;i++){const a=Math.abs(n.getX(i))>.5?d:w,b=Math.abs(n.getY(i))>.5?d:h;u.setXY(i,u.getX(i)*a/s,u.getY(i)*b/s)}return g};
+const uvBox=(w,h,d,s,q=0)=>{const n_=v=>q?Math.max(2,Math.round(v/q)):1,g=new T.BoxGeometry(w,h,d,n_(w),n_(h),n_(d)),u=g.attributes.uv,n=g.attributes.normal;for(let i=0;i<u.count;i++){const a=Math.abs(n.getX(i))>.5?d:w,b=Math.abs(n.getY(i))>.5?d:h;u.setXY(i,u.getX(i)*a/s,u.getY(i)*b/s)}return g};
 export const mud=()=>M('mud',{map:tex('wall'),normalMap:tex('wall_n',false),color:'#f0dcc0',roughness:1,envMapIntensity:.4});
+// kerpiç duvar: dipte nem ve toz, yukarıdan inen yağmur izleri, güneşte solmuş yamalar
+const wallM=()=>mats.duvar??=(()=>{const m=mud().clone();m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 dP;varying vec2 dU;').replace('#include <begin_vertex>','#include <begin_vertex>\ndP=(modelMatrix*vec4(position,1.)).xyz;dU=vec2(uv.y*3.,abs(normal.y));');
+ s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
+varying vec3 dP;varying vec2 dU;float dh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float dn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(dh(i),dh(i+vec2(1,0)),f.x),mix(dh(i+vec2(0,1)),dh(i+vec2(1,1)),f.x),f.y);}`).replace('#include <map_fragment>',`#include <map_fragment>
+{float a=dP.x+dP.z*1.31,q=dn(vec2(a*1.1,dP.y*.9))*.6+dn(vec2(a*3.7,dP.y*2.9))*.4,b=smoothstep(1.25,.0,dU.x+(q-.5)*1.5),st=smoothstep(.5,.85,dn(vec2(a*4.5,dP.y*.22)))*smoothstep(.2,1.6,dU.x);float k=1.-dU.y;diffuseColor.rgb*=mix(.86,1.1,q);diffuseColor.rgb*=mix(vec3(1.),vec3(.56,.5,.45),b*.8*k);diffuseColor.rgb*=1.-st*.2*k;}`)};m.customProgramCacheKey=()=>'duvar';return m})();
 export const wood=()=>M('wood',{map:tex('planks'),normalMap:tex('planks_n',false),color:'#c99f6e',roughness:.85,envMapIntensity:.5});
 export const thatch=()=>M('thatch',{map:tex('thatch'),normalMap:tex('thatch_n',false),color:'#dcc08a',roughness:1,side:T.DoubleSide,envMapIntensity:.4});
 const dark=()=>M('dark',{color:'#1c130c',roughness:1}),clay=()=>M('clay',{color:'#b0643c',roughness:.8,envMapIntensity:.5});
-export function house(w,h,d,r=Math.random){const g=new T.Group();const geo=uvBox(w,h,d,3),p=geo.attributes.position;for(let i=0;i<p.count;i++)if(p.getY(i)>0){p.setX(i,p.getX(i)*.95);p.setZ(i,p.getZ(i)*.95)}geo.computeVertexNormals();const b=new T.Mesh(geo,mud());b.position.y=h/2;b.castShadow=b.receiveShadow=true;g.add(b);
+export function house(w,h,d,r=Math.random){const g=new T.Group();const geo=uvBox(w,h,d,3,Q>1?.7:1.6),p=geo.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),t=clamp(y/h+.5),k=1-.05*t,a=noise(x*.9+y*.7+50,z*.9+y*.4+50)*.035-.012,cx=Math.abs(x)>w/2-.01,cz=Math.abs(z)>d/2-.01,c=cx&&cz?-.07:0;p.setX(i,x*k+(cx?Math.sign(x)*(a+c):0));p.setZ(i,z*k+(cz?Math.sign(z)*(a+c):0))}geo.computeVertexNormals();const b=new T.Mesh(geo,wallM());b.position.y=h/2;b.castShadow=b.receiveShadow=true;g.add(b);
  const pw=.28,ph=.55;for(const [a,c,x,z] of [[w*.96,pw,0,d*.475-pw/2],[w*.96,pw,0,-d*.475+pw/2],[pw,d*.9,w*.475-pw/2,0],[pw,d*.9,-w*.475+pw/2,0]]){const q=new T.Mesh(uvBox(a,ph,c,3),mud());q.position.set(x,h+ph/2-.03,z);q.castShadow=true;g.add(q)}
  for(let x=-w/2+.7;x<w/2-.4;x+=1.15){const l=new T.Mesh(new T.CylinderGeometry(.09,.09,.7,7),wood());l.rotation.x=Math.PI/2;l.position.set(x,h-.35,d/2*.96+.15);l.castShadow=true;g.add(l)}
  g.add(box(1.25,2.1,.12,wood(),-w*.18,1.05,d/2-.0),box(1.6,.2,.3,wood(),-w*.18,2.2,d/2+.02));for(const x of [w*.22,w*.36])if(x<w/2-.4)g.add(box(.5,.6,.1,dark(),x,h*.6,d/2-.02),box(.7,.1,.2,wood(),x,h*.6-.36,d/2+.03));for(const x of [-w*.25,w*.25])g.add(box(.5,.6,.1,dark(),x,h*.6,-d/2*.972),box(.74,.1,.2,wood(),x,h*.6-.36,-d/2*.985));for(const s of [-1,1]){g.add(box(.1,.6,.5,dark(),s*w/2*.972,h*.6,-d*.12),box(.2,.1,.74,wood(),s*w/2*.985,h*.6-.36,-d*.12))}return g}

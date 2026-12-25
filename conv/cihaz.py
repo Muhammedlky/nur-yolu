@@ -17,7 +17,7 @@ def main():
         if any(cik): g.context.new_cdp_session(g).send('Emulation.setSafeAreaInsetsOverride',{'insets':dict(zip(['top','bottom','left','right'],cik))})
         def cek(n):
             g.wait_for_timeout(350); r=g.evaluate(f'({CHK})()'); g.screenshot(path=f'{out}/{ad}_{n}.png'); print(ad,n,'tamam' if not r else '; '.join(r),flush=True)
-        g.wait_for_timeout(2500); cek('1ana')
+        g.wait_for_timeout(2500); cek('1ana'); g.evaluate("document.querySelectorAll('.kp')[0].click()"); cek('1yol')
         g.evaluate("document.querySelector('#sb').click()"); cek('2ayar'); g.evaluate("document.querySelector('#sok').click()")
         g.evaluate("(()=>{const c=document.querySelectorAll('.cd')[0];if(!c.classList.contains('sel'))c.click();document.querySelector('#hb .pri').click()})()"); g.wait_for_function("!document.querySelector('#igo').disabled"); cek('3giris')
         g.evaluate("document.querySelector('#igo').click()"); g.wait_for_timeout(700); g.evaluate('sim(1.5)'); g.evaluate('shot()'); cek('4konusma')

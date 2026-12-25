@@ -1,5 +1,5 @@
 // İnsanlar: gerçekçi yüz ve eller (MakeHuman / Ara 3D, CC0), dönemine uygun ve örtülü giysiler
-import * as O from './optics.js';import {T,glb,clamp,lerp,wood,noise} from './world.js';
+import * as O from './optics.js';import {T,glb,clamp,lerp,wood,noise,tex,FOLD} from './world.js';
 import {clone} from '../lib/utils/SkeletonUtils.js';
 const sm=x=>{x=clamp(x);return x*x*(3-2*x)},mod=(i,n)=>((i%n)+n)%n;
 const NAME={'Fixing Kneeling':'Fixing_Kneeling','Idle Torch Loop':'Idle_Torch_Loop',Interact:'Interact','Jump Loop':'Jump_Loop','Pick up table':'PickUp_Table','Sitting Idle Loop':'Sitting_Idle_Loop','Sword Attack':'Sword_Attack','Farm Harvest':'Farm_Harvest','Farm plant seed':'Farm_PlantSeed','Farm Watering':'Farm_Watering','Idle fold arms loop':'Idle_FoldArms_Loop','Idle Lantern Loop':'Idle_Lantern_Loop','Tree chopping loop':'TreeChopping_Loop',
@@ -16,7 +16,17 @@ const linen=()=>cvs('linen',256,(x,n)=>{x.fillStyle='#ebe6dc';x.fillRect(0,0,n,n
 const linenN=()=>TX.ln??=(()=>{const n=128,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),d=x.createImageData(n,n);for(let j=0;j<n;j++)for(let i=0;i<n;i++){const a=Math.sin(i*Math.PI/2)*22*((j>>1)%2?1:-1),b=Math.sin(j*Math.PI/2)*22*((i>>1)%2?1:-1),o=(j*n+i)*4;d.data[o]=128+a;d.data[o+1]=128+b;d.data[o+2]=245;d.data[o+3]=255}x.putImageData(d,0,0);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;return t})();
 const stripe=(a,b,c,w=1)=>cvs('s'+a+b+c+w,256,(x,n)=>{x.fillStyle=a;x.fillRect(0,0,n,n);for(let i=0;i<n;i+=32/w){x.fillStyle=b;x.fillRect(i,0,11/w,n);x.fillStyle=c;x.fillRect(i+4/w,0,2.5/w,n)}for(let i=0;i<n;i+=2){x.fillStyle=`rgba(0,0,0,${Math.random()*.1})`;x.fillRect(0,i,n,1)}});
 const rep=(t,u,v)=>{const q=t.clone();q.repeat.set(u,v);q.needsUpdate=true;return q};
-const MC={};const fab=(c,o={})=>MC[c+JSON.stringify(o)]??=(()=>{const S=o.st&&stripe(...o.st);const m=new T.MeshStandardMaterial({color:S?'#ffffff':c,map:rep(S||linen(),o.u||3,o.v||3),normalMap:rep(linenN(),(o.u||3)*3,(o.v||3)*3),roughness:o.r??.94,metalness:o.m||0,side:T.DoubleSide,envMapIntensity:.55});m.normalScale.set(.35,.35);return m})();
+// kumaş kıvrımları: vücutla birlikte hareket eden, aşağı doğru uzayan dökümler; eteklerde yol tozu, kenarlarda kumaş tüyü
+const folds=m=>{m.onBeforeCompile=s=>{s.uniforms.kD=FOLD;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 kP;varying float kS;').replace('#include <begin_vertex>','#include <begin_vertex>\nkP=position;\n#ifdef USE_SKINNING\nkS=1.;\n#else\nkS=.35;\n#endif');
+ s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
+varying vec3 kP;varying float kS;uniform float kD;float kh(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}float kn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(kh(i),kh(i+vec3(1,0,0)),f.x),mix(kh(i+vec3(0,1,0)),kh(i+vec3(1,1,0)),f.x),f.y),mix(mix(kh(i+vec3(0,0,1)),kh(i+vec3(1,0,1)),f.x),mix(kh(i+vec3(0,1,1)),kh(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float kf(vec3 p){float w=kn(p*vec3(3.,2.,3.));return abs(kn(p*vec3(13.,2.6,13.)+w*2.)-.5)*1.5+kn(p*vec3(27.,7.,27.)+4.)*.35;}`)
+ .replace('#include <map_fragment>',`#include <map_fragment>
+float kk=1.;if(length(vViewPosition)<kD){kk=kf(kP);diffuseColor.rgb*=mix(1.,mix(.74,1.1,smoothstep(.08,.75,kk)),kS);}if(kD>.5)diffuseColor.rgb*=mix(vec3(.8,.72,.62),vec3(1.),max(step(kS,.5),smoothstep(.0,.3,kP.y+kn(kP*9.)*.12)));`)
+ .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+if(kS>.5&&length(vViewPosition)<kD){vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1);vec2 dH=vec2(dFdx(kk),dFdy(kk))*.021;normal=normalize(abs(dt)*normal-sign(dt)*(dH.x*r1+dH.y*r2));}`)
+ .replace('#include <opaque_fragment>','outgoingLight+=diffuseColor.rgb*pow(1.-saturate(dot(normalize(vViewPosition),normal)),3.)*.22*(reflectedLight.directDiffuse+reflectedLight.indirectDiffuse+.05);\n#include <opaque_fragment>')};m.customProgramCacheKey=()=>'kumas';return m};
+const MC={};const fab=(c,o={})=>MC[c+JSON.stringify(o)]??=(()=>{const S=o.st&&stripe(...o.st);const m=new T.MeshStandardMaterial({color:S?'#ffffff':c,map:rep(S||linen(),o.u||3,o.v||3),normalMap:rep(tex('kumas_n',false),(o.u||3)*1.4,(o.v||3)*1.4),roughness:o.r??.94,metalness:o.m||0,side:T.DoubleSide,envMapIntensity:.55});m.normalScale.set(.6,.6);return folds(m)})();
 
 // ---- dönemler ----
 // over: aba (önü açık hırka), ridâ (omuza alınan örtü), kaftan · head: turban, cloth, band, cap, bork, kavuk, kabalak, nemes, sikke

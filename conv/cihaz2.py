@@ -28,10 +28,10 @@ def ozellik():
     g.goto('http://localhost:8123/game/'); g.wait_for_function('window.READY'); g.evaluate("navigator.serviceWorker.ready.then(()=>1)")
     print('kurulum engelleri',c.new_cdp_session(g).send('Page.getInstallabilityErrors')['installabilityErrors'], c.new_cdp_session(g).send('Page.getAppManifest')['errors'])
     st=lambda n:print(n,g.evaluate("({tam:!!document.fullscreenElement,yon:screen.orientation.type,oyun:!document.getElementById('hud').hidden,mola:!document.getElementById('pause').hidden,ana:!document.getElementById('home').hidden,film:!document.getElementById('story').hidden,ny:!!history.state?.ny,url:location.pathname})"),flush=True)
-    st('ilk'); g.tap('#hb .pri'); g.wait_for_timeout(3000); st('film basladi'); g.evaluate('history.back()'); g.wait_for_timeout(1200); st('filmde geri')
-    g.evaluate("localStorage.setItem('nuryolu_seen','{\"p1\":1}')"); g.reload(); g.wait_for_function('window.READY'); g.tap('#hb .pri'); g.wait_for_function("!document.querySelector('#igo').disabled"); g.tap('#igo'); g.wait_for_timeout(1500); st('oyunda')
+    st('ilk'); (g.evaluate("document.querySelector('.gate')&&document.querySelectorAll('.kp')[0].click()"),g.wait_for_timeout(500),g.tap('#hb .pri')); g.wait_for_timeout(3000); st('film basladi'); g.evaluate('history.back()'); g.wait_for_timeout(1200); st('filmde geri')
+    g.evaluate("localStorage.setItem('nuryolu_seen','{\"p1\":1}')"); g.reload(); g.wait_for_function('window.READY'); (g.evaluate("document.querySelector('.gate')&&document.querySelectorAll('.kp')[0].click()"),g.wait_for_timeout(500),g.tap('#hb .pri')); g.wait_for_function("!document.querySelector('#igo').disabled"); g.tap('#igo'); g.wait_for_timeout(1500); st('oyunda')
     g.evaluate('history.back()'); g.wait_for_timeout(1000); st('geri 1'); g.evaluate('history.back()'); g.wait_for_timeout(1200); st('geri 2')
-    c.set_offline(True); g.reload(); g.wait_for_function('window.READY'); g.wait_for_timeout(1500); st('internetsiz'); g.tap('#hb .pri'); g.wait_for_function("!document.querySelector('#igo').disabled"); print('internetsiz bolum acildi'); b.close(); p.stop()
+    c.set_offline(True); g.reload(); g.wait_for_function('window.READY'); g.wait_for_timeout(1500); st('internetsiz'); (g.evaluate("document.querySelector('.gate')&&document.querySelectorAll('.kp')[0].click()"),g.wait_for_timeout(500),g.tap('#hb .pri')); g.wait_for_function("!document.querySelector('#igo').disabled"); print('internetsiz bolum acildi'); b.close(); p.stop()
 if __name__=='__main__':
     out=sys.argv[2] if len(sys.argv)>2 else 'conv/out'; os.makedirs(out,exist_ok=True)
     for ad in sys.argv[1].split(','): ozellik() if ad=='ozellik' else ekran(ad,out,sys.argv[3] if len(sys.argv)>3 else 'tr')
