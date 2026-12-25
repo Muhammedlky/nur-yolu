@@ -1,0 +1,5 @@
+# kareler -> 24 fps, uçları birbirine karışan döngü
+for i in "$@"; do n=$(ls film/$i | wc -l); [ $n -lt 56 ] && continue; [ -f game/vid/$i.mp4 ] && [ game/vid/$i.mp4 -nt film/$i/055.jpg ] && [ -z "$F" ] && continue
+ffmpeg -y -loglevel error -framerate 8 -i film/$i/%03d.jpg -vf "minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,format=yuv420p" -c:v libx264 -crf 16 -preset veryfast /tmp/$i.mp4
+ffmpeg -y -loglevel error -i /tmp/$i.mp4 -filter_complex "[0]split[a][b];[a]trim=0:0.8,setpts=PTS-STARTPTS[h];[b]trim=0.8,setpts=PTS-STARTPTS[t];[t][h]xfade=transition=fade:duration=0.8:offset=5.2,trim=0:6,hqdn3d=2:1.5:4:4[v]" -map "[v]" -an -c:v libx264 -profile:v high -b:v 1700k -maxrate 2800k -bufsize 4000k -preset veryfast -movflags +faststart -pix_fmt yuv420p game/vid/$i.mp4
+ffmpeg -y -loglevel error -i game/vid/$i.mp4 -frames:v 1 -q:v 3 game/img/$i.jpg; ffmpeg -y -loglevel error -i game/img/$i.jpg -vf scale=432:-1 -q:v 4 game/img/${i}_s.jpg; ls -la game/vid/$i.mp4 | awk '{print $5,$9}'; done

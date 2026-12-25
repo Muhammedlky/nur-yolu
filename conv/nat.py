@@ -1,0 +1,5 @@
+import sys; sys.path.insert(0,'conv'); from h import *
+p,b,g=start(w=700,h=400,q=0)
+print(g.evaluate("""async()=>{const S=await import('/game/js/sound.js');S.unlock();const o={};let m=await S.speak('f_s1','tr','s1_1');await new Promise(r=>setTimeout(r,600));o.kayit=[m.on,!!m.tts,m.len];S.hush();
+const syn=speechSynthesis;const V={name:'Microsoft Emel Online (Natural)',lang:'tr-TR'};Object.defineProperty(syn,'getVoices',{value:()=>[V]});window.SpeechSynthesisUtterance=function(t){this.text=t};let cancel=0;syn.speak=u=>{setTimeout(()=>{u.onstart();u.onboundary({charIndex:10});setTimeout(()=>!cancel&&u.onend(),300)},30)};syn.cancel=()=>{};syn.dispatchEvent(new Event('voiceschanged'));m=await S.speak('f_s1','tr','s1_1');o.dogal=[m.on,m.tts,m.u.text.slice(0,30),S.progress(m)];await new Promise(r=>setTimeout(r,500));o.son=[m.on,m.done,m.len];syn.speak=u=>setTimeout(()=>u.onerror({}),30);m=await S.speak('f_s1','tr','s1_2');await new Promise(r=>setTimeout(r,500));o.hata=[m.on,!!m.tts,m.done,m.len];return o}"""))
+b.close();p.stop()

@@ -1,0 +1,1 @@
+for f in game/vid/*.mp4; do o=conv/vid2/$(basename $f); [ -s $o ] || nice ffmpeg -y -loglevel error -i $f -an -c:v libx264 -preset slower -crf 24.5 -maxrate 1300k -bufsize 2600k -pix_fmt yuv420p -movflags +faststart -threads 2 $o; done; echo BITTI > conv/vid2/done

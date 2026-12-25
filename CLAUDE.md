@@ -1,0 +1,47 @@
+# Nur Yolu: çalışma notları
+
+Kullanıcıyla **Türkçe** konuş. Sade anlat, "yayımladım" yerine "güncelledim" de.
+
+## Kesin kurallar
+- **Higgsfield'da kullanıcı açıkça söyleyene kadar hiçbir şekilde kredi harcama.** Üretim, deneme ya da düşük kredili test de yok; teklif de etme. Ücretsiz yöntemler kullan.
+- Peygamberler, aileleri ve melekler asla gösterilmez ve seslendirilmez. Yerlerine altın ışık kullanılır; olaylar dışarıdan bir yardımcının gözünden anlatılır.
+- Peygamber ve siyer filmlerinde tek kişiye yakın çekim yapma; görülen kişiler hayali halktandır.
+- Kıyafet anlatılan döneme uygun ve her zaman tesettüre uygun olur. Namaz saflarında kadın ve erkek ayrıdır.
+- Her bilgi güvenilir kaynaktan araştırılır; ekranda Kur'an, rivayet ve tarih bilgisi ayrı etiketlenir.
+
+## Kullanıcının istediği
+- Küçük ve büyük çocuklar için heyecanlı oyun; konular sıfırdan, adım adım, kelime kelime anlatılır.
+- Uzun, film gibi hikâyeler. Sahne asla boş kalmaz: figüranlar anlatılan cümleyi canlandırır.
+- Her hikâyenin kendi filmi, kendi arka planı ve oyunlaştırılmış soruları olur.
+- GTA 6 ya da Forza'ya yakın görüntü, profesyonel ana sayfa, kasmayan ve kesilmeyen geçişler, doğal seslendirme.
+- Oyun bilgisayar, telefon ve tablette rahat açılmalı.
+- Ahlak ve terbiye dersleri. En büyük kısım İslam'ın doğuşu ve Peygamberimizin hayatı (dedesi ve ataları dahil), ardından Osmanlı ve Türk tarihi.
+
+## Yapı
+Derleme adımı yok; `game/` saf ES modülleri, three.js r160.
+- `js/main.js` ana sayfa ve akış, `js/game.js` motor, girdi, kalite kademeleri (`g.q` 0/1/2; `g.ig` tümleşik ekran kartı)
+- `js/chapters*.js` oynanabilir bölümler: adem idris nuh hud salih ibrahim lut ismail ishak yakub yusuf suayb
+- `js/films1-3.js` film metinleri, `js/film.js` oynatıcı, `js/play.js` canlandırmalar (CAST tablosu her cümleyi bir gösteriye bağlar), `js/sets1-2.js` dekorlar
+- `js/people.js`, `actors.js` insanlar; `optics.js`, `fx.js` ışık, sis, su, yansıma; `cine.js` ana sayfa görüntüleri (`hero/`)
+- `js/sound.js` ses. Tarayıcıda "Natural" ses varsa (örneğin Edge) `say/*.json` metnini onunla okur, yoksa `audio/*.mp3`
+- `js/text*.js`, `stories.js`, `lessons.js`, `library.js` üç dilli metinler: dizilerde sıra tr, en, ru
+- `js/voices.js` üretilmiş dosyadır, elle değiştirme
+
+## Araçlar (hepsi depo kökünden çalışır)
+- Kurulum: `bash conv/kur.sh` (test), `bash conv/kur.sh ses` (seslendirme modelleri de)
+- Sunucu: `python3 -m http.server 8123`
+- `python3 conv/auto.py <bölüm 0-11> tr girl 380 0` bölümü baştan sona kendisi oynar
+- `conv/ft.py` film akışı, `conv/ex.py` soru ve gezinti, `conv/home.py` ana sayfa, `conv/beat.py` film kareleri, `conv/hero.py` ana sayfa kareleri
+- Ses: metin değişince `node conv/lfilm.mjs`, sonra `python3 conv/tts3.py <dil> <paket>`, sonra `python3 conv/mkvoice.py`. Bir paketi yeniden okutmak için önce `conv/v4/<paket>_<dil>.json` silinir. Ham kayıtlar depoda yok; olmayanlarda oyundaki ses aynen kalır.
+- `people.py`, `trees.py`, `tex.py`, `sfx.py`, `music2.py` dış kaynak klasörleri ister (`dl/`, `src/`); çıktıları zaten `game/` içindedir.
+
+## Sıradaki işler
+1. **Telefon ve tablet:** uygulama gibi kurulabilme (manifest, simgeler), tam ekran, yatay kullanım, ekranın kapanmaması, çentik boşlukları, tablet düzeni, telefona uygun kalite kademesi. Telefon, tablet ve bilgisayar boyutlarında dikey ve yatay dene.
+2. `game/index.html` içindeki `claude:search` metni eski (9 bölüm, 47 hikâye yazıyor; doğrusu 12 bölüm, 56 film).
+3. **Daha doğal ses, ücretsiz:** Chatterbox Multilingual (MIT; Türkçe ve Rusça var). Ağırlıkları huggingface.co üzerinde; ortamın ağ izni gerekir ya da GitHub Actions'ta çalıştırılır.
+4. **Daha kaliteli filmler:** GitHub Actions makinelerinde yüksek kalitede kare kare işlenip video olarak eklenmesi. GitHub Pages sitesi en çok 1 GB olabilir.
+5. Hz. Musa ve Hz. Harun oynanabilir bölümü, sonra siyer, sonra Osmanlı ve Türk tarihi bölümleri.
+
+## Bilinen sınırlar
+- Kullanıcının bilgisayarı Intel UHD ekran kartlı; gerçek zamanlı GTA 6 görüntüsü orada mümkün değil, kendisine söylendi.
+- Oyun gerçek bir telefon ya da tablette henüz denenmedi.

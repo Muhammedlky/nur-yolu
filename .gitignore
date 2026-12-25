@@ -1,0 +1,13 @@
+# ham ses, indirilen modeller ve deneme çıktıları (depoya girmez)
+voices/
+dl/
+src/
+conv/**/*.mp3
+conv/out/
+conv/heroraw/
+__pycache__/
+/*.png
+/*.jpg
+/*.log
+node_modules/
+.DS_Store

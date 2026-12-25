@@ -1,0 +1,4 @@
+import sys; sys.path.insert(0,'conv'); from h import *
+p,b,g=start(w=900,h=600,q=2)
+print(g.evaluate("""async()=>{const A=await import('/game/js/actors.js'),W=await import('/game/js/world.js');const a=await new A.Animal('Camel').load();const o=[];a.b.traverse(m=>{if(m.isSkinnedMesh)o.push([m.name,[].concat(m.material).map(x=>x.name+x.color.getHexString()),m.skeleton.bones.map(b=>b.name).join(' ')])});for(const i of ['home','cine'])document.getElementById(i).style.display='none';
+const g=G;g.hid=false;g.mode='idle';g.clear();g.h=()=>0;g.w.add(W.terrain(()=>0,{dry:1}));g.sky.set('day');const k=await new A.Animal('Camel').load();g.w.add(k.o);k.o.rotation.y=1.2;const m=await new A.Animal('Camel').load();m.o.position.x=-4;m.state(1);g.w.add(m.o);g.upd.push(d=>{k.tick(d);m.tick(d)});g.p.o.visible=false;g.camFn=(d,c)=>{c.position.set(-1.5,1.8,7);c.lookAt(-1.8,1.2,0)};await sim(1);return JSON.stringify(o)}""")); snap(g,'cam.png'); b.close();p.stop()

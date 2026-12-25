@@ -1,0 +1,3 @@
+import fs from 'fs';const J=process.cwd()+'/game/js/';const F={...(await import(J+'films1.js')).F1,...(await import(J+'films2.js')).F2,...(await import(J+'films3.js')).F3};const p=process.cwd()+'/conv/lines.json',L=JSON.parse(fs.readFileSync(p));
+for(const k in F){L['f_'+k]={};F[k].s.split('\n').forEach((l,i)=>{const q=l.split(';');L['f_'+k][k+'_'+i]={t:q.slice(3).join(';').split('|'),v:q[1][0]=='c'?'c':9,ref:q[2]}})}
+fs.writeFileSync(p,JSON.stringify(L));let c=[0,0,0];for(const k in F)for(const x of Object.values(L['f_'+k]))x.t.forEach((t,i)=>c[i]+=t.length);console.log(Object.keys(F).length,c)

@@ -1,0 +1,1 @@
+for i in "$@"; do f(){ ffmpeg -y -loglevel error -i film/$i/$1.jpg -vf "crop=iw*$2:ih*$2:iw*$3:ih*$4,scale=432:270:force_original_aspect_ratio=increase,crop=432:270" -q:v 4 game/img/${i}_s$5.jpg; }; f 000 .88 .06 .06 ""; f 028 .5 .04 .28 1; f 055 .5 .46 .3 2; done

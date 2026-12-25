@@ -1,0 +1,10 @@
+import sys; sys.path.insert(0,'conv'); from h import *
+p,b,g=start(ch=0,lang='tr',w=390,h=780,mobile=True,hero='girl',q=1)
+g.evaluate('sim(1)'); g.evaluate('G.skip()'); g.evaluate('sim(.7)'); snap(g,'m1.png')
+g.evaluate("G.word('melek')"); g.wait_for_timeout(500); g.screenshot(path='m2.png'); print('paused',g.evaluate('G.paused')); g.evaluate("document.querySelector('#w_ok').click()"); print('paused',g.evaluate('G.paused'),g.evaluate('G.known'))
+print(g.evaluate("(()=>{G.R.info.autoReset=false;G.R.info.reset();G.R.render(G.scene,G.cam);const r={...G.R.info.render};G.R.info.autoReset=true;return r})()"))
+g.evaluate("document.querySelector('#pb').click();0"); g.wait_for_timeout(200); g.screenshot(path='m3.png'); g.evaluate("document.querySelector('#pq').click();0"); g.wait_for_timeout(900); g.evaluate("document.querySelectorAll('#tabs button')[4].click();document.querySelectorAll('.node')[0].click();0"); g.wait_for_timeout(300); g.screenshot(path='m4.png'); g.evaluate("document.querySelector('#dp').click()"); g.wait_for_timeout(500); g.screenshot(path='m5.png')
+g.evaluate("document.querySelector('#lx').click();document.querySelectorAll('#tabs button')[3].click();document.querySelectorAll('.node')[10].click();document.querySelector('#dp').click()"); g.wait_for_timeout(400); g.evaluate("[...document.querySelectorAll('.ww button')].slice(0,3).forEach(b=>b.click())"); g.wait_for_timeout(300); g.screenshot(path='m6.png'); print(g.evaluate('document.documentElement.scrollWidth'))
+g.evaluate("document.querySelector('#lx').click();document.querySelector('#wb').click()"); g.wait_for_timeout(200)
+g.evaluate("document.querySelector('#wx').click();document.querySelector('#mb').click()"); g.wait_for_timeout(9000); g.evaluate('shot()'); print('home',g.evaluate("!document.querySelector('#home').hidden"))
+b.close();p.stop()
