@@ -19,6 +19,8 @@ Kullanıcıyla **Türkçe** konuş. Sade anlat, "yayımladım" yerine "güncelle
 
 ## Yapı
 Derleme adımı yok; `game/` saf ES modülleri, three.js r160.
+- Ana sayfa iki hâllidir (`#home.gate`): beş kemer kapı (`gates()`, `hero/kapi.jpg`), sonra durakları olan ışıklı yol (`cards()`, `road()`). Filmlerde toplanan yıldızlar `story.js` içinde
+- Görüntü: arazi dokuları `<ad>_h.jpg` (normal + yükseklik), duvar eskimesi `wallM()`, kumaş kıvrımı `folds()`; pahalı kısımlar `FOLD.value` ile yalnız yüksek kalitede açılır
 - `js/main.js` ana sayfa ve akış, `js/game.js` motor, girdi, kalite kademeleri (`g.q` 0/1/2; `g.ig` tümleşik ekran kartı)
 - `js/chapters*.js` oynanabilir bölümler: adem idris nuh hud salih ibrahim lut ismail ishak yakub yusuf suayb
 - `js/films1-3.js` film metinleri, `js/film.js` oynatıcı, `js/play.js` canlandırmalar (CAST tablosu her cümleyi bir gösteriye bağlar), `js/sets1-2.js` dekorlar
@@ -32,7 +34,7 @@ Derleme adımı yok; `game/` saf ES modülleri, three.js r160.
 - Kurulum: `bash conv/kur.sh` (test), `bash conv/kur.sh ses` (seslendirme modelleri de)
 - Sunucu: `python3 -m http.server 8123`
 - `python3 conv/auto.py <bölüm 0-11> tr girl 380 0` bölümü baştan sona kendisi oynar
-- `conv/ft.py` film akışı, `conv/ex.py` soru ve gezinti, `conv/home.py` ana sayfa, `conv/beat.py` film kareleri, `conv/hero.py` ana sayfa kareleri
+- `conv/ft.py` film akışı, `conv/ex.py` soru ve gezinti, `conv/home.py` ana sayfa, `conv/beat.py` film kareleri, `conv/hero.py` ana sayfa kareleri (sonra `conv/hero2.py` birleştirir), `conv/ana.py <cihaz> <klasör> [dil]` ana sayfayı boyut boyut dener, `conv/doku.py` fotoğraf dokularını hazırlar
 - `python3 conv/cihaz.py <cihaz|hepsi>` ve `conv/cihaz2.py <cihaz|ozellik>` her ekran boyutunu çeker, taşan ve üst üste binenleri yazar
 - Ses: metin değişince `node conv/lfilm.mjs`, sonra `python3 conv/tts3.py <dil> <paket>`, sonra `python3 conv/mkvoice.py`. Bir paketi yeniden okutmak için önce `conv/v4/<paket>_<dil>.json` silinir. Ham kayıtlar depoda yok; olmayanlarda oyundaki ses aynen kalır.
 - `people.py`, `trees.py`, `tex.py`, `sfx.py`, `music2.py` dış kaynak klasörleri ister (`dl/`, `src/`); çıktıları zaten `game/` içindedir.
