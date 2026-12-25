@@ -43,7 +43,7 @@ Derleme adımı yok; `game/` saf ES modülleri, three.js r160.
 5. Hz. Musa ve Hz. Harun oynanabilir bölümü, sonra siyer, sonra Osmanlı ve Türk tarihi bölümleri.
 
 ## Bilinen sınırlar
-- Depo **gizli** (kullanıcının seçimi). Ücretsiz hesapta gizli depoda GitHub Pages yok, GitHub Actions da aylık dakika kotalı. Kullanıcı istemeden herkese açma.
+- Depo **herkese açık** (kullanıcının seçimi). Oyun https://muhammedlky.github.io/nur-yolu/ adresinde; `main` dalına `game/` değişikliği gidince `site.yml` günceller. Depoya gizli bilgi koyma.
 - Oyunun kullanıcının açtığı sürümü Claude artifact'i: https://claude.ai/artifact/3etjEdozULn7PtC9sQngXf (toplam sınır 256 MB). `game/` değişince orası da güncellenmeli.
 - Kullanıcının bilgisayarı Intel UHD ekran kartlı; gerçek zamanlı GTA 6 görüntüsü orada mümkün değil, kendisine söylendi.
 - Oyun gerçek bir telefon ya da tablette henüz denenmedi.

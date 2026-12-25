@@ -1,7 +1,7 @@
-# Oyunu GitHub Pages adresine koyar. Depo gizli olduğu için yalnız elle çalıştırılır;
-# Pages açılırsa on: altına  push: {branches: [main], paths: ['game/**']}  eklenebilir.
+# main dalına her gönderimde oyunu GitHub Pages adresinde günceller
 name: Oyunu yayına al
 on:
+  push: {branches: [main], paths: ['game/**', '.github/workflows/site.yml']}
   workflow_dispatch:
 permissions: {contents: read, pages: write, id-token: write}
 concurrency: {group: pages, cancel-in-progress: true}

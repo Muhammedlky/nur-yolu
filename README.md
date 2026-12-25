@@ -15,7 +15,9 @@ Sonra tarayıcıda `http://localhost:8123/game/` adresini aç. Dosyaya çift tı
 
 ## İnternette açmak
 
-Depo gizli. Ücretsiz GitHub hesabında GitHub Pages yalnız herkese açık depolarda çalışır. Depo herkese açılırsa **Settings > Pages > Source** bölümünde **GitHub Actions** seçilir ve **Actions > Oyunu yayına al** çalıştırılır.
+Oyunun adresi: https://muhammedlky.github.io/nur-yolu/
+
+`main` dalına her gönderimde kendiliğinden güncellenir (**Settings > Pages > Source: GitHub Actions** seçili olmalı).
 
 ## Klasörler
 
