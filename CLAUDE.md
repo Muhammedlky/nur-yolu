@@ -23,6 +23,7 @@ Derleme adımı yok; `game/` saf ES modülleri, three.js r160.
 - `js/chapters*.js` oynanabilir bölümler: adem idris nuh hud salih ibrahim lut ismail ishak yakub yusuf suayb
 - `js/films1-3.js` film metinleri, `js/film.js` oynatıcı, `js/play.js` canlandırmalar (CAST tablosu her cümleyi bir gösteriye bağlar), `js/sets1-2.js` dekorlar
 - `js/people.js`, `actors.js` insanlar; `optics.js`, `fx.js` ışık, sis, su, yansıma; `cine.js` ana sayfa görüntüleri (`hero/`)
+- `js/cihaz.js` tam ekran, yatay kilit, ekranın açık kalması, geri tuşu, kurma; `manifest.webmanifest`, `sw.js` (internetsiz kullanım), `simge/` simgeler (`conv/simge.py`). Telefon ve tablet düzeni `index.html` sonundaki stil bölümünde
 - `js/sound.js` ses. Tarayıcıda "Natural" ses varsa (örneğin Edge) `say/*.json` metnini onunla okur, yoksa `audio/*.mp3`
 - `js/text*.js`, `stories.js`, `lessons.js`, `library.js` üç dilli metinler: dizilerde sıra tr, en, ru
 - `js/voices.js` üretilmiş dosyadır, elle değiştirme
@@ -32,15 +33,14 @@ Derleme adımı yok; `game/` saf ES modülleri, three.js r160.
 - Sunucu: `python3 -m http.server 8123`
 - `python3 conv/auto.py <bölüm 0-11> tr girl 380 0` bölümü baştan sona kendisi oynar
 - `conv/ft.py` film akışı, `conv/ex.py` soru ve gezinti, `conv/home.py` ana sayfa, `conv/beat.py` film kareleri, `conv/hero.py` ana sayfa kareleri
+- `python3 conv/cihaz.py <cihaz|hepsi>` ve `conv/cihaz2.py <cihaz|ozellik>` her ekran boyutunu çeker, taşan ve üst üste binenleri yazar
 - Ses: metin değişince `node conv/lfilm.mjs`, sonra `python3 conv/tts3.py <dil> <paket>`, sonra `python3 conv/mkvoice.py`. Bir paketi yeniden okutmak için önce `conv/v4/<paket>_<dil>.json` silinir. Ham kayıtlar depoda yok; olmayanlarda oyundaki ses aynen kalır.
 - `people.py`, `trees.py`, `tex.py`, `sfx.py`, `music2.py` dış kaynak klasörleri ister (`dl/`, `src/`); çıktıları zaten `game/` içindedir.
 
 ## Sıradaki işler
-1. **Telefon ve tablet:** uygulama gibi kurulabilme (manifest, simgeler), tam ekran, yatay kullanım, ekranın kapanmaması, çentik boşlukları, tablet düzeni, telefona uygun kalite kademesi. Telefon, tablet ve bilgisayar boyutlarında dikey ve yatay dene.
-2. `game/index.html` içindeki `claude:search` metni eski (9 bölüm, 47 hikâye yazıyor; doğrusu 12 bölüm, 56 film).
-3. **Daha doğal ses, ücretsiz:** Chatterbox Multilingual (MIT; Türkçe ve Rusça var). Ağırlıkları huggingface.co üzerinde; ortamın ağ izni gerekir ya da GitHub Actions'ta çalıştırılır.
-4. **Daha kaliteli filmler:** GitHub Actions makinelerinde yüksek kalitede kare kare işlenip video olarak eklenmesi. GitHub Pages sitesi en çok 1 GB olabilir.
-5. Hz. Musa ve Hz. Harun oynanabilir bölümü, sonra siyer, sonra Osmanlı ve Türk tarihi bölümleri.
+1. **Daha doğal ses, ücretsiz:** Chatterbox Multilingual (MIT; Türkçe ve Rusça var). Ağırlıkları huggingface.co üzerinde; ortamın ağ izni gerekir ya da GitHub Actions'ta çalıştırılır.
+2. **Daha kaliteli filmler:** GitHub Actions makinelerinde yüksek kalitede kare kare işlenip video olarak eklenmesi. GitHub Pages sitesi en çok 1 GB olabilir.
+3. Hz. Musa ve Hz. Harun oynanabilir bölümü, sonra siyer, sonra Osmanlı ve Türk tarihi bölümleri.
 
 ## Bilinen sınırlar
 - Depo **herkese açık** (kullanıcının seçimi). Oyun https://muhammedlky.github.io/nur-yolu/ adresinde; `main` dalına `game/` değişikliği gidince `site.yml` günceller. Depoya gizli bilgi koyma.

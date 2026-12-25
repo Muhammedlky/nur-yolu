@@ -1,5 +1,6 @@
 // Ek arayüz metinleri
 export const UI2={
+ full:['Tam ekran','Full screen','Во весь экран'],on:['Açık','On','Вкл'],off:['Kapalı','Off','Выкл'],inst:['Uygulama','App','Приложение'],inst_b:['Cihaza kur','Install','Установить'],inst_ios:["Uygulama gibi kurmak için Safari'de Paylaş düğmesine, sonra “Ana Ekrana Ekle”ye dokun.","To install it like an app, tap Share in Safari, then “Add to Home Screen”.","Чтобы установить как приложение, нажми «Поделиться» в Safari, затем «На экран „Домой“»."],turn:['Telefonu yan çevir, daha büyük görünür','Turn your phone sideways for a bigger picture','Поверни телефон, будет крупнее'],
  kid:['Meraklı çocuk','Curious child','Любопытный ребёнок'],explore:['Sahnede gez','Walk in the scene','Погулять по сцене'],cinema2:['Filmi izle','Watch the film','Смотреть фильм'],sfilm:['Filmi geç','Skip the film','Пропустить фильм'],o_words:['Kelime ışıklarını bul','Find the word lights','Найди огни слов'],b_word:['Işığa dokun','Touch the light','Коснись света'],exdone:['Harika! Bütün kelimeleri buldun','Wonderful! You found all the words','Отлично! Ты нашёл все слова'],
  age:["Yaşın","Your age","Твой возраст"],a_s:["4–7","4–7","4–7"],a_b:["8 ve üstü","8 and up","8 и старше"],
  acts2:[["İslam'a ilk adım","First steps in Islam","Первые шаги в исламе"],["Güzel ahlak","Good character","Добрый нрав"]],

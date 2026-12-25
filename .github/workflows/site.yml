@@ -11,6 +11,8 @@ jobs:
     environment: {name: github-pages, url: '${{ steps.d.outputs.page_url }}'}
     steps:
       - uses: actions/checkout@v4
+      - name: Medya sürümü (ses, model, resim değişince cihazlar yenisini indirir)
+        run: sed -i "s/SURUM'/$(git ls-files -s game/audio game/models game/tex game/hero game/simge | sha1sum | cut -c1-12)'/" game/sw.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: {path: game}
