@@ -75,9 +75,9 @@ vec2 cu=abs(gn.x)>abs(gn.z)?wP.zy:wP.xy;vec3 hG=nh(nG,wP.xz,2.6,rk),hD=nh(nD,wP.
 // yüksekliğe göre karışım: çimen taşların arasından çıkar, kum çukurlara dolar
 float wd=smoothstep(-.12,.12,(dm-.6)*1.5+(hD.z-hG.z)*.28)*.88;vec3 hg=mix(hG,hD,wd);
 ks=smoothstep(.0,1.,clamp(ks+(ks*(1.-ks))*2.4*(.55-hg.z),0.,1.));float ck=clamp(kc+kc*(1.-kc)*2.4*(hC.z-.5),0.,1.);
-vec3 hm=mix(mix(hg,hS,ks),hC,ck);tN=hm;tH=hm.z;
+vec3 hm=mix(mix(hg,hS,ks),hC,ck);float fr=smoothstep(25.,110.,length(vViewPosition));hm.z=mix(hm.z,.52,fr);tN=hm;tH=hm.z;
 vec3 cg=mix(two(tG,wP.xz,2.6,rk)*2.5,two(tD,wP.xz,3.4,rk)*2.3,wd)*tint*mix(.78,1.2,nz),cs=two(tS,wP.xz,3.,rk)*tintB*4.7;
-vec3 cc=two(tC,cu,11.,rk*.6)*vec3(1.12,1.06,.98)*mix(.82,1.12,ck>0.?nn(vec2(wP.y*.5,wP.x*.02+wP.z*.02)):.5);
+vec3 cc=mix(two(tC,cu,11.,rk*.6),texture2D(tC,RO*cu/53.).rgb*.6+texture2D(tC,cu/131.+.2).rgb*.4,fr*.85)*vec3(1.12,1.06,.98)*mix(.82,1.12,ck>0.?nn(vec2(wP.y*.5,wP.x*.02+wP.z*.02)):.5);
 vec3 co=mix(mix(cg,cs,ks),cc,ck);co*=mix(.52,1.22,smoothstep(.08,.8,tH));diffuseColor.rgb*=co*(kD>.5?mix(.86,1.1,nn(wP.xz*.9)):.98);if(wP.y<lvl+.25)diffuseColor.rgb*=mix(.5,1.,smoothstep(lvl-.4,lvl+.25,wP.y));`)
   .replace('#include <normal_fragment_maps>',`float tf=1./(1.+length(vViewPosition)*.018);vec2 tn=tN.xy*mix(1.35,2.,ck)*tf;
 vec3 tw=ck>.5?(abs(gn.x)>abs(gn.z)?vec3(0.,tn.y,tn.x):vec3(tn.x,tn.y,0.)):vec3(tn.x,0.,-tn.y);normal=normalize((viewMatrix*vec4(normalize(gn+tw*.8),0.)).xyz);`)
