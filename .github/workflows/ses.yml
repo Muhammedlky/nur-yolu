@@ -1,0 +1,46 @@
+# conv/ses_is.json değişince listedeki paketleri Chatterbox ile okur, sonucu aynı dala conv/ses/<ayar>/ altına koyar
+name: Ses üret
+on:
+  push: {branches: ['claude/**'], paths: [conv/ses_is.json]}
+permissions: {contents: read}
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    outputs: {is: '${{ steps.l.outputs.is }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: conv/ses_is.json, sparse-checkout-cone-mode: false}
+      - id: l
+        run: echo "is=$(jq -c . conv/ses_is.json)" >> "$GITHUB_OUTPUT"
+  oku:
+    needs: liste
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: {fail-fast: false, max-parallel: 18, matrix: {is: '${{ fromJson(needs.liste.outputs.is) }}'}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "setuptools<81" chatterbox-tts==0.1.7 faster-whisper soundfile
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/huggingface, key: chatterbox-0.1.7}
+      - run: python3 conv/tts4.py "$DIL" "$PAKET" "$AYAR" "cikti/$AYAR"
+        env: {DIL: '${{ matrix.is.dil }}', PAKET: '${{ matrix.is.paket }}', AYAR: '${{ matrix.is.ayar }}'}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'ses-${{ matrix.is.ayar }}-${{ matrix.is.paket }}-${{ matrix.is.dil }}', path: cikti}
+  kaydet:
+    needs: oku
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: '${{ github.ref_name }}'}
+      - uses: actions/download-artifact@v4
+        with: {path: conv/ses, merge-multiple: true}
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f conv/ses; git commit -m "Üretilen sesler" || exit 0; git pull --rebase && git push
