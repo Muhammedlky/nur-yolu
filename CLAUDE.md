@@ -22,8 +22,8 @@ Derleme adımı yok; `game/` saf ES modülleri, three.js r160.
 - Ana sayfa iki hâllidir (`#home.gate`): beş kemer kapı (`gates()`, `hero/kapi.jpg`), sonra durakları olan ışıklı yol (`cards()`, `road()`). Filmlerde toplanan yıldızlar `story.js` içinde
 - Görüntü: arazi dokuları `<ad>_h.jpg` (normal + yükseklik), duvar eskimesi `wallM()`, kumaş kıvrımı `folds()`; pahalı kısımlar `FOLD.value` ile yalnız yüksek kalitede açılır
 - `js/main.js` ana sayfa ve akış, `js/game.js` motor, girdi, kalite kademeleri (`g.q` 0/1/2; `g.ig` tümleşik ekran kartı)
-- `js/chapters*.js` oynanabilir bölümler: adem idris nuh hud salih ibrahim lut ismail ishak yakub yusuf suayb
-- `js/films1-3.js` film metinleri, `js/film.js` oynatıcı, `js/play.js` canlandırmalar (CAST tablosu her cümleyi bir gösteriye bağlar), `js/sets1-2.js` dekorlar
+- `js/chapters*.js` oynanabilir bölümler: adem idris nuh hud salih ibrahim lut ismail ishak yakub yusuf suayb musa
+- `js/films1-3.js` film metinleri, `js/film.js` oynatıcı, `js/play.js` canlandırmalar (CAST tablosu her cümleyi bir gösteriye bağlar), `js/sets1-2.js` dekorlar, `js/doku.js` taş, tuğla ve çini dokuları
 - `js/people.js`, `actors.js` insanlar; `optics.js`, `fx.js` ışık, sis, su, yansıma; `cine.js` ana sayfa görüntüleri (`hero/`)
 - `js/cihaz.js` tam ekran, yatay kilit, ekranın açık kalması, geri tuşu, kurma; `manifest.webmanifest`, `sw.js` (internetsiz kullanım), `simge/` simgeler (`conv/simge.py`). Telefon ve tablet düzeni `index.html` sonundaki stil bölümünde
 - `js/sound.js` ses. Tarayıcıda "Natural" ses varsa (örneğin Edge) `say/*.json` metnini onunla okur, yoksa `audio/*.mp3`
@@ -33,16 +33,16 @@ Derleme adımı yok; `game/` saf ES modülleri, three.js r160.
 ## Araçlar (hepsi depo kökünden çalışır)
 - Kurulum: `bash conv/kur.sh` (test), `bash conv/kur.sh ses` (seslendirme modelleri de)
 - Sunucu: `python3 -m http.server 8123`
-- `python3 conv/auto.py <bölüm 0-11> tr girl 380 0` bölümü baştan sona kendisi oynar
+- `python3 conv/auto.py <bölüm 0-12> tr girl 380 0` bölümü baştan sona kendisi oynar
 - `conv/ft.py` film akışı, `conv/ex.py` soru ve gezinti, `conv/home.py` ana sayfa, `conv/beat.py` film kareleri, `conv/hero.py` ana sayfa kareleri (sonra `conv/hero2.py` birleştirir), `conv/ana.py <cihaz> <klasör> [dil]` ana sayfayı boyut boyut dener, `conv/doku.py` fotoğraf dokularını hazırlar
 - `python3 conv/cihaz.py <cihaz|hepsi>` ve `conv/cihaz2.py <cihaz|ozellik>` her ekran boyutunu çeker, taşan ve üst üste binenleri yazar
 - Ses: metin değişince `node conv/lfilm.mjs`, sonra `python3 conv/tts3.py <dil> <paket>`, sonra `python3 conv/mkvoice.py`. Bir paketi yeniden okutmak için önce `conv/v4/<paket>_<dil>.json` silinir. Ham kayıtlar depoda yok; olmayanlarda oyundaki ses aynen kalır.
 - `people.py`, `trees.py`, `tex.py`, `sfx.py`, `music2.py` dış kaynak klasörleri ister (`dl/`, `src/`); çıktıları zaten `game/` içindedir.
 
 ## Sıradaki işler
-1. **Daha doğal ses, ücretsiz:** Chatterbox Multilingual (MIT; Türkçe ve Rusça var). Ağırlıkları huggingface.co üzerinde; ortamın ağ izni gerekir ya da GitHub Actions'ta çalıştırılır.
+1. **Daha doğal ses, ücretsiz:** Chatterbox Multilingual (MIT). `conv/ses_is.json` değişip gönderilince `ses.yml` listedeki paketleri okur ve `conv/ses/<ayar>/` altına koyar; oradan `conv/v4/` içine alınıp `mkvoice.py` çalıştırılır. Denemeler kullanıcıya dinletildi, ses seçimi bekleniyor.
 2. **Daha kaliteli filmler:** GitHub Actions makinelerinde yüksek kalitede kare kare işlenip video olarak eklenmesi. GitHub Pages sitesi en çok 1 GB olabilir.
-3. Hz. Musa ve Hz. Harun oynanabilir bölümü, sonra siyer, sonra Osmanlı ve Türk tarihi bölümleri.
+3. Siyer oynanabilir bölümleri, sonra Osmanlı ve Türk tarihi bölümleri. (Hz. Musa bölümü yapıldı.)
 
 ## Bilinen sınırlar
 - Depo **herkese açık** (kullanıcının seçimi). Oyun https://muhammedlky.github.io/nur-yolu/ adresinde; `main` dalına `game/` değişikliği gidince `site.yml` günceller. Depoya gizli bilgi koyma.

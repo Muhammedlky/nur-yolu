@@ -1,6 +1,6 @@
 import fs from 'fs';const J=process.cwd()+'/game/js/';const {STORY}=await import(J+'stories.js');const t=await import(J+'text3.js');const t2=await import(J+'text2.js');const t1=await import(J+'text.js');
 const L=JSON.parse(fs.readFileSync(process.cwd()+'/conv/lines.json'));const N={};
-const P={l:'lut',m:'ismail',k:'ishak',y:'yakub',j:'yusuf',w:'suayb'};for(const k in t.SAY3)(N[P[k[0]]]??={})[k]={t:t.SAY3[k].slice(1),v:9};for(const k in t.DEEP3)N[k].deep={t:t.DEEP3[k],v:9};
+const P={l:'lut',m:'ismail',k:'ishak',y:'yakub',j:'yusuf',w:'suayb',x:'musa'};for(const k in t.SAY3)(N[P[k[0]]]??={})[k]={t:t.SAY3[k].slice(1),v:9};for(const k in t.DEEP3)N[k].deep={t:t.DEEP3[k],v:9};
 N.words={...L.words};for(const w of t.WORDS3)N.words[w.id]={t:w.t.map((x,i)=>x+'. '+w.s[i]),v:0};
 const pack=(pk,key,q)=>{(N[pk]??={})[key+'_q']={t:q.q,v:0};q.o.forEach((o,i)=>N[pk][key+'_'+i]={t:o.map(x=>x.replace(/[.!?]?$/,'.')),v:0})};
 const Q={...t1.QUIZ,...t2.QUIZ2,...t.QUIZ3};for(const c in Q)Q[c].forEach((q,i)=>pack('quiz',c+i,q));for(const c in t.GATE)t.GATE[c].forEach((q,i)=>pack('quiz','g'+c+i,q));

@@ -1,5 +1,5 @@
 // Hz. Lut, Hz. İsmail, Hz. İshak bölümleri; bölüm içi ışık kapısı soruları
-import {SAY4,DEEP4,QUIZ4,GATE4,WORDS4,CHW4,SRC4,UI4} from './text4.js';
+import {SAY5,DEEP5,QUIZ5,GATE5,CHW5,SRC5,UI5} from './text5.js';import {SAY4,DEEP4,QUIZ4,GATE4,WORDS4,CHW4,SRC4,UI4} from './text4.js';
 const a=s=>s.split('|');
 export const SAY3={
  l1:["Q 29:26; 21:71","Hazreti Lut, Hazreti İbrahim'e ilk inananlardandı. Birlikte uzun bir yolculuğa çıktılar. Günlerce yürüdüler ve sonunda bereketli bir ülkeye geldiler. Bak, ufukta gümüş gibi parlayan bir göl var!","Lot was among the first to believe in Abraham. Together they set out on a long journey. They walked for days, and at last they reached a blessed land. Look, a lake is shining like silver on the horizon!","Лут одним из первых поверил Ибрахиму. Вместе они отправились в долгий путь. Они шли много дней и наконец пришли в благословенную землю. Смотри, на горизонте блестит озеро, словно серебро!"],
@@ -69,4 +69,4 @@ export const UI3=Object.fromEntries(Object.entries({
  cinema:"Hikâyeyi izle|Watch the story|Смотреть историю",again2:"Tekrar izle|Watch again|Смотреть снова",tf:"Doğru mu, yanlış mı?|True or false?|Верно или неверно?",yes:"Doğru|True|Верно",no:"Yanlış|False|Неверно",tl:"Hangisi daha önce oldu?|Which came first?|Что было раньше?",won:"Tebrikler!|Well done!|Молодец!",tonext:"Sıradaki hikâye|Next story|Следующая история",
  chapters:"Bölümler|Chapters|Главы",playnow:"Oyna|Play|Играть",watch:"İzle|Watch|Смотреть",lessons:"Dersler|Lessons|Уроки",newtag:"Yeni|New|Новое",cont2:"Kaldığın yer|Where you left off|Где ты остановился",sets:"Ayarlar|Settings|Настройки",close:"Kapat|Close|Закрыть",hero:"Kahramanın|Your hero|Твой герой",langs:"Dil|Language|Язык"
 }).map(([k,v])=>[k,a(v)]));
-Object.assign(SAY3,SAY4);Object.assign(DEEP3,DEEP4);Object.assign(QUIZ3,QUIZ4);Object.assign(GATE,GATE4);WORDS3.push(...WORDS4);Object.assign(CHW3,CHW4);Object.assign(SRC3,SRC4);Object.assign(UI3,UI4);
+Object.assign(SAY3,SAY4,SAY5);Object.assign(DEEP3,DEEP4,DEEP5);Object.assign(QUIZ3,QUIZ4,QUIZ5);Object.assign(GATE,GATE4,GATE5);WORDS3.push(...WORDS4);Object.assign(CHW3,CHW4,CHW5);Object.assign(SRC3,SRC4,SRC5);Object.assign(UI3,UI4,UI5);
