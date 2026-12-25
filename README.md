@@ -15,7 +15,7 @@ Sonra tarayıcıda `http://localhost:8123/game/` adresini aç. Dosyaya çift tı
 
 ## İnternette açmak
 
-Depoda **Settings > Pages > Source** bölümünde **GitHub Actions** seçilir. Bundan sonra `main` dalına her gönderimde oyun kendiliğinden güncellenir.
+Depo gizli. Ücretsiz GitHub hesabında GitHub Pages yalnız herkese açık depolarda çalışır. Depo herkese açılırsa **Settings > Pages > Source** bölümünde **GitHub Actions** seçilir ve **Actions > Oyunu yayına al** çalıştırılır.
 
 ## Klasörler
 
