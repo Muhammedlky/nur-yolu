@@ -1,7 +1,7 @@
 // Dünya: gökyüzü, ışık, arazi, su, bitki örtüsü, yapılar, gemi
 import * as T from '../lib/three.module.min.js';
-import {GLTFLoader} from '../lib/loaders/GLTFLoader.js';
-import {mergeGeometries} from '../lib/utils/BufferGeometryUtils.js';
+import {GLTFLoader} from '../lib/ek.js';
+import {mergeGeometries} from '../lib/ek.js';
 import * as O from './optics.js';export {T,O};
 let pend=0;T.DefaultLoadingManager.onStart=()=>pend=1;T.DefaultLoadingManager.onLoad=()=>pend=0;export const texReady=async(ms=9000)=>{const t=performance.now();await new Promise(r=>setTimeout(r,30));while(pend&&performance.now()-t<ms)await new Promise(r=>setTimeout(r,40))};
 const TX=new T.TextureLoader(), GL=new GLTFLoader(), cache={};

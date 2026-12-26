@@ -1,6 +1,6 @@
 // İnsanlar: gerçekçi yüz ve eller (MakeHuman / Ara 3D, CC0), dönemine uygun ve örtülü giysiler
 import * as O from './optics.js';import {T,glb,clamp,lerp,wood,noise,tex,FOLD} from './world.js';
-import {clone} from '../lib/utils/SkeletonUtils.js';
+import {clone} from '../lib/ek.js';
 const sm=x=>{x=clamp(x);return x*x*(3-2*x)},mod=(i,n)=>((i%n)+n)%n;
 const NAME={'Fixing Kneeling':'Fixing_Kneeling','Idle Torch Loop':'Idle_Torch_Loop',Interact:'Interact','Jump Loop':'Jump_Loop','Pick up table':'PickUp_Table','Sitting Idle Loop':'Sitting_Idle_Loop','Sword Attack':'Sword_Attack','Farm Harvest':'Farm_Harvest','Farm plant seed':'Farm_PlantSeed','Farm Watering':'Farm_Watering','Idle fold arms loop':'Idle_FoldArms_Loop','Idle Lantern Loop':'Idle_Lantern_Loop','Tree chopping loop':'TreeChopping_Loop',
  Idle:'Look_Loop',Walk:'Walk_Loop',Run:'Jog_Fwd_Loop','Talk with gestures':'Idle_Talking_Loop',Talk:'Talk2_Loop','Look around':'Idle_Loop','Sit idle (chair)':'Sit_Chair_Loop','Carry walk':'Walk_Carry_Loop','Carry idle':'Carry_Idle_Loop','Head-load walk':'Headload_Walk_Loop','Pick up (ground)':'Pick_Ground','Use / press':'Use',Bow:'Bow',Wave:'Wave_Loop',Cheer:'Cheer_Loop',Clap:'Clap_Loop',Sweep:'Sweep_Loop',Point:'Point',Sleep:'Sleep_Loop','Ride horse (trot)':'Ride_Loop','Row boat':'Row_Loop',Push:'Push','Rifle idle (low ready)':'Guard_Loop'};

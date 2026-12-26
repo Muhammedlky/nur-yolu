@@ -1,8 +1,8 @@
 // Hayvanlar (insanlar people.js içinde)
 import {T,glb,clamp,lerp,wood,nearFade} from './world.js';
-import {mergeVertices} from '../lib/utils/BufferGeometryUtils.js';
+import {mergeVertices} from '../lib/ek.js';
 import {loopSub,fur,join,groups} from './loop.js';
-import {clone} from '../lib/utils/SkeletonUtils.js';
+import {clone} from '../lib/ek.js';
 export {Person,loadPeople,needBases,setEra,getEra,eraBases,ERA} from './people.js';
 // deve: at iskeleti üzerine hörgüç, uzun boyun, kum rengi
 function camel(b){let done=0;b.traverse(m=>{if(!m.isSkinnedMesh)return;const g=m.geometry=m.geometry.clone(),P=g.attributes.position=g.attributes.position.clone();const J=g.attributes.skinIndex,W=g.attributes.skinWeight,nm=m.skeleton.bones.map(x=>x.name);const inv=m.skeleton.bones.map((x,i)=>new T.Matrix4().copy(m.skeleton.boneInverses[i]).invert()),bp=n=>new T.Vector3().setFromMatrixPosition(inv[nm.indexOf(n)]);const hip=bp('Hips'),sh=bp('Shoulders'),nk=bp('Neck'),hd=bp('Head');const ax=sh.clone().sub(hip),L=ax.length();const bi=m.bindMatrixInverse,v=new T.Vector3(),mid=hip.clone().lerp(sh,.52),up=new T.Vector3(0,1,0);const upL=(()=>{const f=bp('FrontFootL');return hip.clone().sub(f)})();const uu=Math.abs(upL.y)>Math.abs(upL.z)?new T.Vector3(0,Math.sign(upL.y),0):new T.Vector3(0,0,Math.sign(upL.z));const fw=ax.clone().addScaledVector(uu,-ax.dot(uu)).normalize();

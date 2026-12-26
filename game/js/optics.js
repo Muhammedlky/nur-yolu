@@ -1,5 +1,5 @@
 // Işık ve yüzey teknikleri: deri altı ışık saçılması, düzlemsel yansıma, su kostikleri, hacimsel sis
-import * as T from '../lib/three.module.min.js';import {Pass,FullScreenQuad} from '../lib/postprocessing/Pass.js';
+import * as T from '../lib/three.module.min.js';import {Pass,FullScreenQuad} from '../lib/ek.js';
 // ---- subsurface scattering: deri (SSS) ve ışık geçiren ince yüzeyler (TRL: yelken, çadır, yaprak) ----
 const RD='reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );',LP=T.ShaderChunk.lights_physical_pars_fragment;
 T.ShaderChunk.lights_physical_pars_fragment=LP.replace(RD,`#if defined(SSS)
