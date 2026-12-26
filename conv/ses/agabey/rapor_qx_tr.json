@@ -1,0 +1,37 @@
+{
+ "ses_sn": 62,
+ "is_sn": 1134,
+ "ortalama_dogruluk": 0.921,
+ "supheli": [
+  [
+   "hicret2_2",
+   0.8,
+   "Bir gemi.",
+   " Bir Gemi"
+  ],
+  [
+   "ghicret0_0",
+   0.8,
+   "Üç gece.",
+   " Üç gece."
+  ],
+  [
+   "ghicret0_1",
+   0.33,
+   "Bir yıl.",
+   " Birliği'l."
+  ],
+  [
+   "ghicret0_2",
+   0.8,
+   "Hiç kalmadılar.",
+   " Hiç kalmadılar."
+  ],
+  [
+   "ghicret1_1",
+   0.8,
+   "Uçtu.",
+   " Uçtu."
+  ]
+ ]
+}
