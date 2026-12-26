@@ -111,7 +111,7 @@ export const nuh={music:'adventure',mote:['#fff0c4',.45,[.7,.08,.3]],amb:{wind:.
   await sail(g);await fade(1);await judi(g);await fade(0);
   await g.say('n9',{cam:[{a:[58,34,60],b:[40,26,50],l:[0,17,0],m:[0,19,0],d:16}]});S.ambience({wind:.4,birds:.6});
   await g.say('n10',{cam:[{a:[-20,21,30],b:[-12,20,26],l:[0,17,4],m:[4,20,0],d:18}]})}};
-export const fade=v=>new Promise(r=>{const f=document.getElementById('fade');f.style.opacity=v;setTimeout(r,330)});
+export const fade=async v=>{if(v)await fade.g?.dinle();return fade_(v)};const fade_=v=>new Promise(r=>{const f=document.getElementById('fade');f.style.opacity=v;setTimeout(r,330)});
 async function sail(g){const A=g.ark;g.upd=[];g.w.remove(A);g.clear();g.orbs=[];g.h=()=>-60;g.w.add(A);A.userData.scaf.visible=false;A.userData.ramp.visible=false;A.rotation.set(0,0,0);A.position.set(0,0,0);
  const sea=W.water({level:0,size:900,color:'#2b4a4d',amp:3.1,seg:g.q>1?220:130});g.w.add(sea);g.sky.set('storm');g.rain.userData.k=1;S.ambience({wind:1,rain:.9,sea:1.3});g.p.o.visible=false;const crew=new Person(g.hero,{h:1.45,child:true,i:0});const H=A.userData.H;crew.o.position.set(-17.5,H-1.1,0);crew.o.rotation.y=Math.PI/2;A.add(crew.o);
  let tr=0,x=0,vx=0,shake=0,done=false,hits=0,t0=g.t;const DUR=62,SP=15;const rk=[];const r=rng(77);const mat=new T.MeshStandardMaterial({map:W.tex('cliff'),normalMap:W.tex('cliff_n',false),color:'#8d8a84',roughness:.7});

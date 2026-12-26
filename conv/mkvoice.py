@@ -20,15 +20,18 @@ for d in ('conv/v','conv/v3','conv/v4'):
         if n.startswith(('bad','qx','wx')): continue
         if d=='conv/v4' and n.split('_')[0] in ('quiz','words') and not os.path.exists(f'conv/v4/{n}.mp3'): continue
         idx[n]=(d,json.load(open(f)))
-for n,(d,_) in idx.items():
+def yap(n):
+    d=idx[n][0]
     o=f'game/audio/{n}.mp3'; s=f'{d}/{n}.mp3'
-    if not os.path.exists(s) and os.path.exists(o): continue  # ham kayıt depoda yok: oyundaki ses aynen kalır
+    if not os.path.exists(s) and os.path.exists(o): return  # ham kayıt depoda yok: oyundaki ses aynen kalır
     if d in ('conv/v3','conv/v4'):
         c=f'conv/v6/{n}.mp3'; os.makedirs('conv/v6',exist_ok=True)
         if not os.path.exists(c) or os.path.getmtime(c)<os.path.getmtime(s): subprocess.run(['ffmpeg','-y','-loglevel','error','-i',s,'-af','aresample=32000:filter_size=64','-ac','1','-c:a','libmp3lame','-b:a','40k','-cutoff','12500','-compression_level','0',c],check=True)
-        shutil.copy(c,o); continue
+        shutil.copy(c,o); return
     c=f'conv/vm/{n}.mp3'; os.makedirs('conv/vm',exist_ok=True)
     if not os.path.exists(c): subprocess.run(['ffmpeg','-y','-loglevel','error','-i',s,'-af','treble=g=2.5:f=8000,deesser=i=0.2,aecho=0.9:0.25:23|41:0.06|0.04,loudnorm=I=-17:TP=-1.5:LRA=9','-ac','1','-ar','44100','-b:a','64k',c],check=True)
     shutil.copy(c,o)
+from concurrent.futures import ThreadPoolExecutor
+list(ThreadPoolExecutor(os.cpu_count()).map(yap,idx))
 idx={k:v[1] for k,v in sorted(idx.items())}
 open('game/js/voices.js','w').write('// Her cümlenin başlangıcı, süresi ve cümle içi zamanları (sn)\nexport const VOICE='+json.dumps(idx,separators=(',',':')).replace('}},"','}},\n"').replace('},"','},\n"')+';\n'); print(len(idx),[k for k in idx])
