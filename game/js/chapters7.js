@@ -1,5 +1,5 @@
 // Siyer: Peygamberimizin doğumu ve çocukluğu. O ve ailesi gösterilmez; altın ışık ve adları vardır. Olanları hayali Mekkeliler ve çocuklar yaşar.
-import * as W from './world.js';import {Person,Animal} from './actors.js';import * as S from './sound.js';import {fire} from './fx.js';import {ringMt,scatter,near,add,setH,grass,fade} from './chapters.js';import {rock,bx,folk,well,carryPot} from './chapters2.js';import {tent,sack} from './props.js';import {gate} from './mini2.js';import {rug,cauldron,bowlG} from './play.js';import {nur} from './chapters5.js';import {mekke} from './chapters6.js';
+import * as W from './world.js';import {Person,Animal} from './actors.js';import * as S from './sound.js';import {fire} from './fx.js';import {ringMt,scatter,near,add,setH,grass,fade} from './chapters.js';import {rock,bx,folk,well,carryPot} from './chapters2.js';import {tent,sack} from './props.js';import {gate} from './mini2.js';import {rug,cauldron,bowlG} from './play.js';import {nur} from './chapters5.js';import {mekke,bird} from './chapters6.js';
 const {T,fbm,clamp,smooth}=W,V=(x,y,z)=>new T.Vector3(x,y,z),PI=Math.PI;
 const col=(g,x,z,r)=>g.cols.push({x,z,r}),box=(g,x,z,hx,hz,a=0,h=3)=>g.cols.push({x,z,hx,hz,a,h});
 const std=o=>W.O.detail(new T.MeshStandardMaterial(o)),mesh=(q,m,x=0,y=0,z=0)=>{const o=new T.Mesh(q,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;return o};
@@ -9,10 +9,12 @@ const tepsi=()=>{const G=new T.Group(),m=mt();G.add(mesh(new T.CylinderGeometry(
 // elde taşınan eşya
 const tasi=(g,o)=>{carryPot(g,!!o);if(o){g._pot.removeFromParent();o.position.set(0,1.02,.36);g.p.o.add(o);g._pot=o}};
 const kisi=(g,s,x,z,ry,a,o={})=>{const n=new Person(s,o);n.play(a,0);add(g,n.o,x,z,ry);n.tick(Math.abs(x*1.7+z)%3);g.upd.push(dt=>n.tick(dt));return n};
+// ocak: taşlar üstünde kazan, altında ateş
+const ocak=(g,x,z)=>{const G=new T.Group(),m=rock('#8d7a66'),f=fire(.45,.8,46);for(let i=0;i<7;i++){const a=i/7*6.283,b=mesh(new T.IcosahedronGeometry(.17+(i%3)*.03,1),m,Math.sin(a)*.42,.1,Math.cos(a)*.42);b.rotation.set(i,i*2,0);G.add(b)}for(let i=0;i<4;i++){const l=mesh(new T.CylinderGeometry(.045,.055,.8,8),mt().wood,0,.09,0);l.rotation.set(PI/2-.12,0,i*.8);G.add(l)}const k=cauldron();k.position.y=-.06;G.add(k,f);add(g,G,x,z);col(g,x,z,.8);g.upd.push((d,t)=>f.userData.tick(t))};
 const SI='Sitting_Idle_Loop';
 // kilim, kâseler ve çevresinde oturan misafirler
 const sofra=(g,x,z,s,c,n=5)=>{const G=new T.Group();G.add(rug(2.7,2,c));for(let i=0;i<n;i++){const a=i/n*6.283;G.add(mesh(bowlG(),mt().clay,Math.sin(a)*.95,.045,Math.cos(a)*.66))}add(g,G,x,z,.2,g.h(x,z)+.02);const L=[];for(let i=0;i<n;i++){const a=(i+.5)/(n+1)*6.283+.2;L.push(kisi(g,s,x+Math.sin(a)*1.85,z+Math.cos(a)*1.5,a+PI,SI,{i:i+n,old:s=='boy'&&i==1}))}col(g,x,z,1.75);return {x,z,G,L}};
-const guvercin=(g,x,z,n=9)=>{const q=std({color:'#8d939c',roughness:.6}),w=std({color:'#d9d6cc',roughness:.7});for(let i=0;i<n;i++){const G=new T.Group(),b=mesh(new T.SphereGeometry(1,12,9),i%3?q:w,0,.13,0);b.scale.set(.07,.075,.14);const h=mesh(new T.SphereGeometry(.045,10,8),i%3?q:w,0,.23,.1);G.add(b,h);const X=x+Math.sin(i*2.4)*(.4+i*.17),Z=z+Math.cos(i*2.4)*(.4+i*.17);add(g,G,X,Z,i*1.9);let f=0;g.upd.push((d,t)=>{const p=g.p.o.position;if(!f&&Math.hypot(p.x-X,p.z-Z)<2.4)f=.01;if(f){f+=d;G.position.y+=d*(2.4+i%3*.5);G.position.x+=d*Math.sin(i*2.4)*3;G.position.z+=d*Math.cos(i*2.4)*3;b.scale.x=.07+.16*Math.abs(Math.sin(f*22));G.visible=f<5}else h.position.y=.23-.12*Math.max(0,Math.sin(t*3+i*1.7))**3})}};
+const guvercin=(g,x,z,n=9)=>{for(let i=0;i<n;i++){const G=bird(...[['#4d535e','#737a86'],['#5a5f68','#8b8f97'],['#8f8a80','#b3ada1']][i%3]);G.scale.setScalar(.8);const X=x+Math.sin(i*2.4)*(.4+i*.17),Z=z+Math.cos(i*2.4)*(.4+i*.17);add(g,G,X,Z,i*1.9);let f=0;g.upd.push((d,t)=>{const p=g.p.o.position;if(!f&&Math.hypot(p.x-X,p.z-Z)<2.4)f=.01;if(f){f+=d;G.position.y+=d*(2.4+i%3*.5);G.position.x+=d*Math.sin(i*2.4)*3;G.position.z+=d*Math.cos(i*2.4)*3;G.B.rotation.z=Math.sin(f*24)*.3;G.visible=f<5}else G.B.rotation.x=Math.max(0,Math.sin(t*2.4+i*1.7))**4*1})}};
 async function mekkeGun(g,sky){await mekke(g,true);const h=g.h;
  well(g,10.5,4);guvercin(g,-6,1);
  for(const [x,z,a,c] of [[-14,19,2.3,['#6b4a2e','#8c6a45','#e3cfa4']],[-19,9,1.6,['#3a2b20','#5a4431','#c9ad83']]]){add(g,tent(6,4.4,2.5,c),x,z,a);box(g,x,z,3,2.2,a,2.4)}
@@ -31,14 +33,14 @@ async function badiye(g){g.clear();const h=(x,z)=>{const d=Math.hypot(x,z);let y
  const n0=g.w.children.length;grass(g,2100,ok,'#7fa348');for(const [q,k] of [['Flower_3_Group',34],['Flower_4_Group',30],['Clover_1',40]])try{scatter(g,q,k,7+k,(x,z,y)=>ok(x,z,y)&&Math.hypot(x,z)<40,.5,1)}catch{}g.yes=g.w.children.slice(n0);g.yes.forEach(o=>{o.visible=false;o.position.y=-.8});g.yeser=()=>{let k=0;g.yes.forEach(o=>o.visible=true);const f=dt=>{k=Math.min(1,k+dt*.22);g.yes.forEach(o=>o.position.y=-.8*(1-smooth(0,1,k)));if(k==1)g.upd=g.upd.filter(q=>q!==f)};g.upd.push(f)};
  g.koyun=[];for(const [x,z,a] of [[4.6,9,.6],[8,12.4,-1.2],[12.4,8.6,2],[AX-1.6,AZ-1,1],[AX+1.4,AZ-2,2.4],[AX+1.8,AZ+1.6,-.6],[AX-.6,AZ+2,3]]){const o=await new Animal('Sheep').load();add(g,o.o,x,z,a);g.upd.push(dt=>o.tick(dt));g.koyun.push({o,x,z,a})}
  for(let i=0;i<2;i++){const o=await new Animal('Camel').load();add(g,o.o,-20-i*3.4,-1+i*5,1.4+i*.5);col(g,-20-i*3.4,-1+i*5,1.1);g.upd.push(dt=>o.tick(dt))}
- const f=fire(.45,.8,46);add(g,f,-5.4,1);const kz=cauldron();add(g,kz,-5.4,1);col(g,-5.4,1,.7);g.upd.push((d,t)=>f.userData.tick(t));
+ ocak(g,-5.4,1);
  folk(g,[['girl',-6.8,2,1.9,'Interact','#8a6f86'],['girl',-7.2,.1,1.5,'Idle_Talking_Loop','#6d8a86'],['boy',-4.6,16.4,1.8,'Farm_Watering','#6a5136'],['boy',-17,5,1.2,'Idle_Loop','#5a4a38']]);
  g.p.o.visible=true;g.place(0,29,PI);g.scatterOrbs([[-3,24],[4,20],[-8,12],[1,4],[-2,-6],[8,-14],[20,2],[-18,-12],[24,-16],[-24,24]]);g.sky.set('gold');g.sky.to('day',50);g.wind=.8;S.music('calm');S.ambience({wind:.35,sheep:.6,birds:.4});await g.sec(.1)}
 
 export const dogum={music:'wonder',mote:['#ffe9b8',.6,[.4,.06,.2],26],amb:{birds:.5,crowd:.4,wind:.15},
  async build(g){await mekkeGun(g,'dawn');g.sky.to('day',70);
   g.sf=[sofra(g,-6,12,'boy','#8c2f2a'),sofra(g,3.4,16.5,'boy','#25546b'),sofra(g,13.6,12.4,'girl','#7a3b2a')];
-  const f=fire(.45,.8,46);add(g,f,-1.6,21);add(g,cauldron(),-1.6,21);col(g,-1.6,21,.7);g.upd.push((d,t)=>f.userData.tick(t));kisi(g,'boy',-3,21.4,1.7,'Interact',{i:4});const t0=rug(1.9,1.1,'#7a5a2a');add(g,t0,1,22.6,0,g.h(1,22.6)+.02);for(let i=0;i<3;i++){const t=tepsi();t.position.set(-.6+i*.6,.07,0);t.scale.setScalar(.8);t0.add(t)}g.tp=t0;
+  ocak(g,-1.6,21);kisi(g,'boy',-3,21.4,1.7,'Interact',{i:4});const t0=rug(1.9,1.1,'#7a5a2a');add(g,t0,1,22.6,0,g.h(1,22.6)+.02);for(let i=0;i<3;i++){const t=tepsi();t.position.set(-.6+i*.6,.07,0);t.scale.setScalar(.8);t0.add(t)}g.tp=t0;
   g.cc=[[-1,8.4,.4],[.6,7.4,2.4],[-2.2,6.6,1.4]].map(([x,z,a],i)=>{const n=kisi(g,i%2?'girl':'boy',x,z,a,'Jog_Fwd_Loop',{child:true,i}),b=i*2.09;let k=b;g.upd.push(dt=>{k+=dt*1.05;const X=-.4+Math.sin(k)*2.1,Z=7+Math.cos(k)*1.6;n.o.position.set(X,g.h(X,Z),Z);n.o.rotation.y=k+PI/2});return n});
   g.place(1,28,PI);g.scatterOrbs([[-3,25],[7,20],[17,9],[14,-8],[-9,5],[-10,-14],[8,-17],[-13,2]]);g.wind=.5},
  async run(g){const p=g.p.o.position;let h=g.h;

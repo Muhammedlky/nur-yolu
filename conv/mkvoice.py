@@ -25,7 +25,7 @@ for n,(d,_) in idx.items():
     if not os.path.exists(s) and os.path.exists(o): continue  # ham kayıt depoda yok: oyundaki ses aynen kalır
     if d in ('conv/v3','conv/v4'):
         c=f'conv/v6/{n}.mp3'; os.makedirs('conv/v6',exist_ok=True)
-        if not os.path.exists(c) or os.path.getmtime(c)<os.path.getmtime(s): subprocess.run(['ffmpeg','-y','-loglevel','error','-i',s,'-af','aresample=32000:filter_size=64','-ac','1','-c:a','libmp3lame','-b:a','48k','-cutoff','13000','-compression_level','2',c],check=True)
+        if not os.path.exists(c) or os.path.getmtime(c)<os.path.getmtime(s): subprocess.run(['ffmpeg','-y','-loglevel','error','-i',s,'-af','aresample=32000:filter_size=64','-ac','1','-c:a','libmp3lame','-b:a','40k','-cutoff','12500','-compression_level','0',c],check=True)
         shutil.copy(c,o); continue
     c=f'conv/vm/{n}.mp3'; os.makedirs('conv/vm',exist_ok=True)
     if not os.path.exists(c): subprocess.run(['ffmpeg','-y','-loglevel','error','-i',s,'-af','treble=g=2.5:f=8000,deesser=i=0.2,aecho=0.9:0.25:23|41:0.06|0.04,loudnorm=I=-17:TP=-1.5:LRA=9','-ac','1','-ar','44100','-b:a','64k',c],check=True)
