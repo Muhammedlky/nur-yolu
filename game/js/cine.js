@@ -3,7 +3,7 @@ import {STORY} from './stories.js';
 let cur=null;
 // kandil: konumu (0-1), gücü (kapı ekranında 1), kare başı işi (kandil.js)
 export const isik={x:.3,y:.7,k:0,tick:null};let ilkR;export const ilk=new Promise(r=>ilkR=r); // ilk kare göründü
-const PL={adem:'p1',idris:'p2',nuh:'p3',hud:'p4',salih:'p5',ibrahim:'p6',lut:'p7',ismail:'p8',ishak:'p9',yakub:'p10',yusuf:'p11',suayb:'p12',musa:'p13',fil:'s4',dogum:'s6',hira:'s9'},ALT=['s13','s17','p17','t7','s1','p15','t3','p24','p12','t5'];
+const PL={adem:'p1',idris:'p2',nuh:'p3',hud:'p4',salih:'p5',ibrahim:'p6',lut:'p7',ismail:'p8',ishak:'p9',yakub:'p10',yusuf:'p11',suayb:'p12',musa:'p13',fil:'s4',dogum:'s6',hira:'s9',hicret:'s12'},ALT=['s13','s17','p17','t7','s1','p15','t3','p24','p12','t5'];
 const SETS=Object.fromEntries(Object.keys(STORY).map(k=>[STORY[k].v,k]).reverse());
 export const vid=e=>e.les?(e.L.v&&SETS[e.L.v]||ALT[parseInt(e.id.slice(1))%10]):e.id;
 const key=v=>STORY[v]||/^[pst]\d+$/.test(v)?v:PL[v]||SETS[v]||'s13';

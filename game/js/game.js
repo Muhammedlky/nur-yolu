@@ -4,11 +4,11 @@ import {Person,loadPeople,needBases,setEra,eraBases} from './actors.js';
 import * as S from './sound.js';
 import {SAY as S1,UI as U1} from './text.js';import {SAY2,WORDS} from './text2.js';import {AR,oku} from './arapca.js';import {UI2} from './ui2.js';import {SAY3,UI3,WORDS3} from './text3.js';import {motes,flock,CINE} from './fx.js';
 import {EffectComposer} from '../lib/ek.js';import {RenderPass} from '../lib/ek.js';import {UnrealBloomPass} from '../lib/ek.js';import {OutputPass} from '../lib/ek.js';import {ShaderPass} from '../lib/ek.js';import {N8AOPass} from '../lib/ek.js';import {VolFog,REF} from './optics.js';
-if(!WORDS.some(w=>w.id=='misafir'))WORDS.push(...WORDS3);export const SAY={...S1,...SAY2,...SAY3},UI={...U1,...UI2,...UI3};export const PACK={l:'lut',m:'ismail',k:'ishak',y:'yakub',j:'yusuf',w:'suayb',x:'musa',z:'fil',d:'dogum',h:'hira',a:'adem',i:'idris',n:'nuh',u:'hud',s:'salih',b:'ibrahim'};
+if(!WORDS.some(w=>w.id=='misafir'))WORDS.push(...WORDS3);export const SAY={...S1,...SAY2,...SAY3},UI={...U1,...UI2,...UI3};export const PACK={l:'lut',m:'ismail',k:'ishak',y:'yakub',j:'yusuf',w:'suayb',x:'musa',z:'fil',d:'dogum',h:'hira',v:'hicret',a:'adem',i:'idris',n:'nuh',u:'hud',s:'salih',b:'ibrahim'};
 const $=i=>document.getElementById(i);const LI={tr:0,en:1,ru:2};
 export const store={get(k,d){try{return JSON.parse(localStorage.getItem('nuryolu_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('nuryolu_'+k,JSON.stringify(v))}catch{}}};
 // kamerası olaylarla birlikte ilerleyen sahneler baştan sona izlenir
-const SINEMA=new Set(['x6','x7','z5','z6','d3','h4','h6']);
+const SINEMA=new Set(['x6','x7','z5','z6','d3','h4','h6','v4']);
 export class Game{
  constructor(cv){this.lang='tr';this.cv=cv;const R=this.R=new T.WebGLRenderer({canvas:cv,antialias:store.get('q',this.guess())==0,powerPreference:'high-performance'});R.debug.checkShaderErrors=/hata/.test(location.search);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;
   this.scene=new T.Scene();this.cam=new T.PerspectiveCamera(52,1,.1,1200);this.sky=new Sky(R,this.scene);this.rain=rain();this.scene.add(this.rain);this.w=new T.Group();this.scene.add(this.w);
@@ -44,7 +44,7 @@ export class Game{
  until(f){return new Promise(r=>this.wait_.push([f,r]))}
  sec(s){let e=null;return this.until(()=>{e??=this.t+s;return this.t>=e})}
  abort(){this.wait_=[];this.upd=[];this.shot=null;this.target=null;this.pressed=false;this.busy=false;this.freeze=false;this.sayOn=false;this.sz=false;this.oynuyor=null;this._bot=null;this.hiz=1;$('cap').classList.remove('kisa');this.items=null;S.hush();this.gates=null;document.getElementById('gates')?.remove();this.camFn=null;$('cap').hidden=true;$('obj').hidden=true;$('act').hidden=true;$('bars').classList.remove('on');$('mini').innerHTML='';$('toast').hidden=true;$('word').hidden=true;S.hush2();this.dismount();this.rain.userData.k=0;this.beaconG.visible=false}
- mountUp(a){this.mount=a;this.seatY=1.3-this.p.seat();this.p.o.visible=true;this.hv=0;this.dist=7.2;this.custom=null;this.p.gait={idle:'Ride_Loop',walk:'Ride_Loop',run:'Ride_Loop'};S.fx.neigh()}
+ mountUp(a,y=1.3){this.mount=a;this.seatY=y-this.p.seat();this.p.o.visible=true;this.hv=0;this.dist=7.2;this.custom=null;this.p.gait={idle:'Ride_Loop',walk:'Ride_Loop',run:'Ride_Loop'};if(y==1.3)S.fx.neigh()}
  dismount(){if(!this.mount)return;const a=this.mount;this.mount=null;this.dist=5.2;a.state(0);this.p.gait={idle:'Idle_Loop',walk:'Walk_Loop',run:'Jog_Fwd_Loop'};const o=this.p.o.position;o.x+=1.2;this.hv=0}
  clear(){this.mount=null;this.gates=null;document.getElementById('gates')?.remove();this.flock.userData.at=null;this.ground=null;this.w.traverse(o=>{if(o.isMesh){if(!o.isInstancedMesh&&!o.isSkinnedMesh)o.geometry.dispose();o.userData.free?.()}if(o.isSkinnedMesh)o.skeleton.dispose();if(o.isInstancedMesh)o.dispose()});this.w.clear();this.cols=[];this.upd=[];this.orbs=[];this.p.hold(null);this.p.gait={idle:'Idle_Loop',walk:'Walk_Loop',run:'Jog_Fwd_Loop'};this.custom=null;this.p.o.visible=true}
  place(x,z,yaw=0){this.p.o.position.set(x,this.h(x,z),z);this.p.o.rotation.y=yaw;this.yaw=yaw+Math.PI;this.pitch=.16;this.camP=null;this.spd=0;this.air=0}

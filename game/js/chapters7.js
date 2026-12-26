@@ -139,3 +139,4 @@ export const hira={music:'wonder',mote:['#ffe9b8',.55,[.4,.06,.2],26],amb:{birds
   await g.interact('o_harf',HR.map(q=>({x:q.x,z:q.z,r:2,btn:'b_harf',anim:'Interact',dur:.6,on:()=>{q.s_.al=1;q.s_.removeFromParent();g.puff(V(q.x,h(q.x,q.z)+1.5,q.z),'#ffd98a',12);S.fx.orb(q.i*2);g.toast(g.ui('t_h'+q.i),['ا','ق','ر','أ'][q.i])}})),{seq:true});
   const son=harf('اقرأ',3.4);son.position.set(0,h(0,8)+4.4,4);g.w.add(son);S.fx.great();g.addXP(40);e3.visible=e4.visible=false;for(let i=0;i<4;i++)g.puff(V(-2+i*1.4,h(0,8)+4,4),'#ffd98a',10);await g.sec(2.6);
   await g.say('h7',{cam:[{a:[0,h(0,17)+2,19],b:[0,h(0,16)+2.4,16],l:[0,h(0,8)+3.8,4],m:[0,h(0,8)+4.2,4],d:12},{a:[-13,7,22],b:[-17,11,28],l:[0,4,-4],m:[0,5,-6],d:14}]})}};
+export {std,mesh,tasi,kisi,guvercin,mekkeGun,yuru,hiraDagi,YOL};

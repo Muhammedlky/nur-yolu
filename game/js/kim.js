@@ -56,6 +56,8 @@ crasul:Peygamberimiz ﷺ (çocukken)|Our Prophet ﷺ as a child|Наш Прор�
 dede:Abdülmuttalib|Abdulmuttalib|Абдульмутталиб
 melek:Melek|The angel|Ангел
 cebrail:Melek Cebrail|Angel Gabriel|Ангел Джибриль
+ali:Hz. Ali|Ali|Али
+ebubekir:Hz. Ebû Bekir|Abu Bakr|Абу Бакр
 safa:Safa tepesi|Safa hill|Холм Сафа
 merve:Merve tepesi|Marwa hill|Холм Марва
 haci:Bugün hacılar da burada yürür|Pilgrims still walk here today|И сегодня паломники ходят здесь`.split('\n').map(l=>{const i=l.indexOf(':');return [l.slice(0,i),l.slice(i+1).split('|')]}));
@@ -95,6 +97,11 @@ magara:dag:Düşünüyor, ibadet ediyor|Thinking and worshipping|Размышл�
 kucak:bebek:Kucağında bebek Peygamberimiz ﷺ|Holding our Prophet ﷺ as a baby|Держит малыша, нашего Пророка ﷺ
 bak:sev:Koyunlarına bakıyor|Caring for her sheep|Заботится об овцах
 kuzu:sev:Kuzularla ilgileniyor|Looking after the lambs|Присматривает за ягнятами
+emanet:sev:Emanetleri geri veriyor|Giving back the entrusted things|Возвращает доверенные вещи
+gizli:dua:Mağarada, Allah'a güveniyor|In the cave, trusting in Allah|В пещере, уповает на Аллаха
+yanin:sev:Peygamberimizin ﷺ yanında|Beside our Prophet ﷺ|Рядом с нашим Пророком ﷺ
+yolda:yol:Medine'ye gidiyor|On the way to Medina|Идёт в Медину
+kerpic:yap:Kerpiç taşıyor|Carrying mud bricks|Носит кирпичи
 kir:bebek:Sepette, güvende|Safe in the chest|В сундуке, в безопасности`.split('\n').map(l=>{const [k,i,...t]=l.split(':');return [k,{i,t:t.join(':').split('|')}]}));
 // film cümlesi → ışıktaki kişi/iş. Listede olmayan cümlede ışık çıkmaz: adı bilinmeyen ışık çocuğu şaşırtır.
 export const WHO=Object.fromEntries(`p1.2 adem/anlat
