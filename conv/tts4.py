@@ -1,11 +1,11 @@
 # Chatterbox Multilingual (MIT) ile doğal seslendirme. GitHub Actions'ta çalışır: .github/workflows/ses.yml
-# python3 conv/tts4.py <dil> <paket> <ayar> <çıktı klasörü>   ayar: rehber | canli | hazir
+# python3 conv/tts4.py <dil> <paket> <ayar> <çıktı klasörü>   ayar (anlatıcı): rehber | abla | dede | agabey
 # Çıktı <paket>_<dil>.mp3 ve .json; biçim conv/v4 ile aynı: {cümle:[başlangıç,süre,[[başlangıç,süre,harf]...]]}
 import sys,json,re,os,time,subprocess,difflib,numpy as np,soundfile as sf,torch,librosa
 from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 from faster_whisper import WhisperModel
 lg,ch,mode,OUT=sys.argv[1:5]; li=['tr','en','ru'].index(lg); os.makedirs(OUT,exist_ok=True); torch.set_num_threads(os.cpu_count()); torch.manual_seed(7)
-SET={'rehber':dict(exaggeration=.5,cfg_weight=.5,temperature=.7),'canli':dict(exaggeration=.7,cfg_weight=.3,temperature=.8),'hazir':dict(exaggeration=.55,cfg_weight=.3,temperature=.75)}[mode]
+SET={'rehber':dict(exaggeration=.6,cfg_weight=.4,temperature=.75),'abla':dict(exaggeration=.65,cfg_weight=.35,temperature=.78),'dede':dict(exaggeration=.6,cfg_weight=.35,temperature=.72),'agabey':dict(exaggeration=.7,cfg_weight=.35,temperature=.78),'cocuk':dict(exaggeration=.7,cfg_weight=.35,temperature=.78)}[mode]
 V=open('game/js/voices.js').read(); V=json.loads(V[V.index('=')+1:].rstrip().rstrip(';')); L=json.load(open('conv/lines.json'))
 exec('FIX='+open('conv/tts2.py').read().split('\nFIX=')[1].split('\n')[0]); SR=24000
 def norm(s):
@@ -13,6 +13,7 @@ def norm(s):
     return s
 # örnek ses: oyundaki rehberin ve çocuğun kendi kayıtlarından ~10 sn
 def ref(kid):
+    if not kid and mode!='rehber': return f'conv/ref/{mode}_{lg}.mp3'
     o=f'/tmp/ref_{lg}_{int(kid)}.wav'; P=[];n=0
     for k in [f'f_s{i}' for i in range(1,18)]:
         if n>10: break
@@ -22,7 +23,6 @@ def ref(kid):
             q=V[f'{k}_{lg}'][i]; c=a[int(q[0]*SR):int((q[0]+q[1])*SR)]; P+=[c,np.zeros(int(.25*SR),np.float32)]; n+=len(c)/SR
     sf.write(o,np.concatenate(P),SR); return o
 m=ChatterboxMultilingualTTS.from_pretrained(device='cpu'); C={}
-if mode=='hazir': C[False]=m.conds
 def voice(kid):
     if kid not in C: m.prepare_conditionals(ref(kid),exaggeration=SET['exaggeration']); C[kid]=m.conds
     m.conds=C[kid]
