@@ -1,0 +1,31 @@
+{
+ "ses_sn": 55,
+ "is_sn": 1325,
+ "ortalama_dogruluk": 0.951,
+ "supheli": [
+  [
+   "hira1_0",
+   0.8,
+   "Oku.",
+   " Oku."
+  ],
+  [
+   "hira1_2",
+   0.8,
+   "Uyu.",
+   " Uyu."
+  ],
+  [
+   "hira2_1",
+   0.8,
+   "Ebrehe.",
+   " Ebrehe"
+  ],
+  [
+   "ghira1_0",
+   0.8,
+   "Melek Cebrail.",
+   " Melek Cebrail."
+  ]
+ ]
+}
