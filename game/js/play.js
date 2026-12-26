@@ -8,20 +8,20 @@ const mt=(k,o)=>G['m'+k]??=std(o);const M={clay:()=>mt('clay',{color:'#a8623c',r
 const mesh=(g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;return o};
 const grp=(...a)=>{const g=new T.Group();g.add(...a);return g};
 const potG=()=>geo('pot',()=>new T.LatheGeometry([[0,0],[.13,0],[.2,.1],[.23,.22],[.18,.34],[.1,.4],[.12,.45],[.105,.45],[.085,.4]].map(a=>new T.Vector2(...a)),20));const pot=(s=1)=>{const o=mesh(potG(),M.clay());o.scale.setScalar(s);return o};
-const bowlG=()=>geo('bowl',()=>new T.LatheGeometry([[0,.01],[.06,0],[.13,.05],[.15,.09],[.135,.09],[.1,.045],[0,.03]].map(a=>new T.Vector2(...a)),18));
+export const bowlG=()=>geo('bowl',()=>new T.LatheGeometry([[0,.01],[.06,0],[.13,.05],[.15,.09],[.135,.09],[.1,.045],[0,.03]].map(a=>new T.Vector2(...a)),18));
 const basket=()=>grp(mesh(geo('bsk',()=>new T.CylinderGeometry(.24,.17,.24,16,1,true)),M.cloth('#b08a4e'),0,.12,0),mesh(geo('bsk2',()=>new T.SphereGeometry(.2,14,8,0,7,0,1.5)),M.earth(),0,.16,0));
 const book=()=>{const g=new T.Group();for(const s of [-1,1]){const p=mesh(boxG(.2,.018,.28),M.paper(),s*.1,.03,0);p.rotation.z=s*.16;const c=mesh(boxG(.215,.012,.3),M.cloth('#5b2a22'),s*.105,.016,0);c.rotation.z=s*.16;g.add(p,c)}return g};
 const flagpole=(c,h=3.4)=>grp(mesh(cylG(.022,.028,h,7),wood(),0,h/2,0),(()=>{const f=new T.Mesh(geo('flg',()=>new T.PlaneGeometry(1.25,.75,8,3)),M.cloth(c));f.position.set(.65,h-.42,0);f.castShadow=true;f.userData.flag=1;return f})());
 const spear=()=>grp(mesh(cylG(.014,.016,2.1,6),wood(),0,1.05,0),mesh(geo('spt',()=>new T.ConeGeometry(.035,.2,8)),M.iron(),0,2.18,0));
 const wagon=()=>grp(mesh(boxG(1.2,.1,2),wood(),0,.75,0),...[-1,1].map(s=>{const w=mesh(cylG(.62,.62,.09,22),wood(),s*.72,.62,0);w.rotation.z=pi/2;return w}),...[-1,1].map(s=>mesh(boxG(.05,.4,2),wood(),s*.58,.98,0)));
-const cauldron=()=>grp(mesh(geo('cdr',()=>new T.SphereGeometry(.42,22,14,0,7,1.1,2)),M.iron(),0,.62,0),mesh(cylG(.375,.375,.02,22),M.cloth('#c98f4a'),0,.78,0));
+export const cauldron=()=>grp(mesh(geo('cdr',()=>new T.SphereGeometry(.42,22,14,0,7,1.1,2)),M.iron(),0,.62,0),mesh(cylG(.375,.375,.02,22),M.cloth('#c98f4a'),0,.78,0));
 // dokuma kilim: bordür, eşkenar dörtgen göbekler, iplik dokusu ve püsküller
 const KL={},kilim=(c,ar)=>KL[c+ar.toFixed(1)]??=(()=>{const H=384,W=Math.round(H*ar),k=document.createElement('canvas');k.width=W;k.height=H;const x=k.getContext('2d'),r=rng(c.charCodeAt(1)*7+c.charCodeAt(3)+3),F=(q,a,b,w,h)=>{x.fillStyle=q;x.fillRect(a,b,w,h)},dm=(X,Y,R,q)=>{x.fillStyle=q;for(let j=-R;j<=R;j+=6){const w=(R-Math.abs(j))*1.05;x.fillRect(X-w,Y+j-3,w*2,6)}},A='#d8bd8a',B='#2b2a35',C=c=='#25546b'?'#8c3a2a':'#2f5560';
  F(B,0,0,W,H);F(A,14,14,W-28,H-28);F(c,22,22,W-44,H-44);for(let i=34;i<W-24;i+=26)for(const y of [38,H-38])dm(i,y,10,(i/26|0)%2?A:C);for(let j=64;j<H-54;j+=26)for(const X of [38,W-38])dm(X,j,10,(j/26|0)%2?A:C);F(A,56,56,W-112,4);F(A,56,H-60,W-112,4);F(A,56,56,4,H-112);F(A,W-60,56,4,H-112);
  const n=Math.max(1,Math.round((W-140)/170));for(let i=0;i<n;i++){const X=60+(W-120)*(i+.5)/n;dm(X,H/2,100,B);dm(X,H/2,88,A);dm(X,H/2,74,C);dm(X,H/2,48,c);dm(X,H/2,30,A);dm(X,H/2,14,B);for(const s of [-1,1])for(const t of [-1,1])dm(X+s*(W-120)/n/2.5,H/2+t*88,18,A)}
  for(let y=0;y<H;y+=2){x.fillStyle=`rgba(${r()>.5?'255,240,210':'20,10,5'},${r()*.16})`;x.fillRect(0,y,W,2)}for(let i=0;i<W;i+=3){x.fillStyle=`rgba(10,5,0,${r()*.12})`;x.fillRect(i,0,1,H)}for(let i=0;i<60;i++){x.fillStyle=`rgba(120,95,60,${r()*.07})`;x.beginPath();x.arc(r()*W,r()*H,10+r()*50,0,7);x.fill()}
  const t=new T.CanvasTexture(k);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const nm=tex('kumas_n',false).clone();nm.repeat.set(3*ar,3);nm.needsUpdate=true;return new T.MeshStandardMaterial({map:t,normalMap:nm,roughness:1,envMapIntensity:.35})})();
-const rug=(w=2.6,d=1.8,c='#8c2f2a')=>{const g=boxG(w,.03,d),r=mesh(g,kilim(c,w/d),0,.02,0),f=mesh(boxG(w+.14,.008,d-.04),M.cloth('#d9c9a4'),0,.01,0);return grp(r,f)};
+export const rug=(w=2.6,d=1.8,c='#8c2f2a')=>{const g=boxG(w,.03,d),r=mesh(g,kilim(c,w/d),0,.02,0),f=mesh(boxG(w+.14,.008,d-.04),M.cloth('#d9c9a4'),0,.01,0);return grp(r,f)};
 const idol=(s=1)=>{const g=grp(mesh(boxG(.8,.35,.8),M.stone(),0,.17,0),mesh(cylG(.24,.32,1,10),M.stone(),0,.85,0),mesh(boxG(.62,.34,.34),M.stone(),0,1.3,0),mesh(boxG(.32,.42,.34),M.stone(),0,1.66,0));g.scale.setScalar(s);return g};
 // küçük ocak: gündüz yalnız alev, gece çevresini aydınlatır
 const fire=(...a)=>{const f=fire0(...a),L=f.children.find(c=>c.isPointLight),tk=f.userData.tick;f.userData.tick=t=>{tk.call(f.userData,t);L.intensity*=.05+.26*Math.min(1,O.NIGHT.value*1.5)};return f};

@@ -1,6 +1,8 @@
 # Chatterbox Multilingual (MIT) ile doğal seslendirme. GitHub Actions'ta çalışır: .github/workflows/ses.yml
 # python3 conv/tts4.py <dil> <paket> <ayar> <çıktı klasörü>   ayar (anlatıcı): rehber | abla | dede | agabey
 # Çıktı <paket>_<dil>.mp3 ve .json; biçim conv/v4 ile aynı: {cümle:[başlangıç,süre,[[başlangıç,süre,harf]...]]}
+import sys; sys.path.insert(0,'conv')
+from sayi import yaz
 import sys,json,re,os,time,subprocess,difflib,numpy as np,soundfile as sf,torch,librosa
 from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 from faster_whisper import WhisperModel
@@ -45,10 +47,14 @@ for k,o in L[ch].items():
     for x in mg:
         best=None
         for tr in range(4):
-            a=trim(m.generate(x,language_id=lg,**SET).squeeze(0).numpy()); q,h=score(a,x); cps=len(x)/(len(a)/SR)
+            
+            try: a=trim(m.generate(yaz(lg,x),language_id=lg,**SET).squeeze(0).numpy()); assert len(a)>SR*.15
+            except (IndexError,RuntimeError,AssertionError): voice(kid); continue   # model bazen hiç ses vermez; yeniden dener
+            q,h=score(a,x); q=max(q,score(a,yaz(lg,x))[0]) if re.search(r'\d',x) else q; cps=len(x)/(len(a)/SR)
             if not 6<cps<24: q-=.2   # yutulan ya da uzayan okuma
             if best is None or q>best[0]: best=(q,a,h)
             if q>.93: break
+        if best is None: best=(0,np.zeros(int(SR*.4),np.float32),'')   # yama.py yerine koyar
         top.append(best[0]); clips.append(lvl(best[1]))
         if best[0]<.88: bad.append([k,round(best[0],2),x,best[2]])
     parts=[];off=[];n=0

@@ -22,7 +22,7 @@ Derleme adımı yok; `game/` saf ES modülleri, three.js r160.
 - Ana sayfa iki hâllidir (`#home.gate`): beş kemer kapı (`gates()`, `hero/kapi.jpg`), sonra durakları olan ışıklı yol (`cards()`, `road()`). Filmlerde toplanan yıldızlar `story.js` içinde
 - Görüntü: arazi dokuları `<ad>_h.jpg` (normal + yükseklik), duvar eskimesi `wallM()`, kumaş kıvrımı `folds()`; pahalı kısımlar `FOLD.value` ile yalnız yüksek kalitede açılır
 - `js/main.js` ana sayfa ve akış, `js/game.js` motor, girdi, kalite kademeleri (`g.q` 0/1/2; `g.ig` tümleşik ekran kartı)
-- `js/chapters*.js` oynanabilir bölümler: adem idris nuh hud salih ibrahim lut ismail ishak yakub yusuf suayb musa; siyer: fil (Zemzem kuyusu ve Fil Olayı, `chapters6.js`, `text6.js`). Yeni siyer bölümü `main.js` içindeki `[['s4','fil']]` listesine eklenir
+- `js/chapters*.js` oynanabilir bölümler: adem idris nuh hud salih ibrahim lut ismail ishak yakub yusuf suayb musa; siyer: fil (Zemzem kuyusu ve Fil Olayı, `chapters6.js`, `text6.js`), dogum (doğum ve çocukluk, `chapters7.js`, metni yine `text6.js`). Yeni siyer bölümü `main.js` içindeki `[['s4','fil'],['s6','dogum']]` listesine eklenir
 - `js/kim.js` altın ışığın üstündeki ad, simge ve iş etiketi. Kullanıcı istedi: ışık çocuğa kim olduğunu ve ne yaptığını anlatmalı. Film cümlesindeki kişi `WHO` listesinde; listede olmayan cümlede ışık çıkmaz. Işığın içinde ya da yerinde insan duramaz. Altın ışık kişi, mavi ışık gidilecek yer. İlk karşılaşmada açıklama kartı (`isikNe`)
 - `js/arapca.js` kelimelerin harekeli Arapçası ve okunuşu; kart önce Arapçasını iki kez okur (`audio/arapca.mp3`, `conv/arapca.py` üretir), sonra anlamını söyler
 - Hız (kullanıcı yavaşlıktan şikâyet etti): film ilk sahne hazır olunca başlar, ötekiler arkada hazırlanır (`film.js` `warm`, `HZ`); `pack()` duran parçaları birleştirir; yeni `js` dosyası `index.html` içindeki `modulepreload` listesine eklenir; küçük kütüphaneler `game/lib/ek.js` içinde birleşik (kaynağı `conv/lib/`). Artifact en çok 512 dosya alır
@@ -39,13 +39,13 @@ Derleme adımı yok; `game/` saf ES modülleri, three.js r160.
 - `python3 conv/auto.py <bölüm 0-12> tr girl 380 0` bölümü baştan sona kendisi oynar
 - `conv/ft.py` film akışı, `conv/ex.py` soru ve gezinti, `conv/home.py` ana sayfa, `conv/beat.py` film kareleri, `conv/hero.py` ana sayfa kareleri (sonra `conv/hero2.py` birleştirir), `conv/ana.py <cihaz> <klasör> [dil]` ana sayfayı boyut boyut dener, `conv/doku.py` fotoğraf dokularını hazırlar
 - `python3 conv/cihaz.py <cihaz|hepsi>` ve `conv/cihaz2.py <cihaz|ozellik>` her ekran boyutunu çeker, taşan ve üst üste binenleri yazar
-- Ses: metin değişince `node conv/lfilm.mjs`, sonra `python3 conv/tts3.py <dil> <paket>`, sonra `python3 conv/mkvoice.py`. Bir paketi yeniden okutmak için önce `conv/v4/<paket>_<dil>.json` silinir. Ham kayıtlar depoda yok; olmayanlarda oyundaki ses aynen kalır.
+- Ses: metin değişince `node conv/lfilm.mjs`, sonra `python3 conv/tts3.py <dil> <paket>`, sonra `python3 conv/mkvoice.py`. Rakamların okunuşu `conv/sayi.py`. Yalnız yeni soru ve kelimeler `qx`/`wx` paketiyle okunur, `mkvoice.py` ana pakete ekler. Bir paketi yeniden okutmak için önce `conv/v4/<paket>_<dil>.json` silinir. Ham kayıtlar depoda yok; olmayanlarda oyundaki ses aynen kalır.
 - `people.py`, `trees.py`, `tex.py`, `sfx.py`, `music2.py` dış kaynak klasörleri ister (`dl/`, `src/`); çıktıları zaten `game/` içindedir.
 
 ## Sıradaki işler
-1. **Ses:** Kullanıcı farklı anlatıcılar istedi. Dört anlatıcı var: rehber, abla, dede, agabey (`conv/ref/`, yapay seslerden üretildi). `conv/ses_is.json` değişip gönderilince `ses.yml` listedeki paketleri okur ve `conv/ses/<ayar>/` altına koyar; `rapor_*.json` bakılır, mp3 ve json `conv/v4/` içine alınır, `mkvoice.py` çalıştırılır, `conv/ses` silinir. Yeni metinlerden sonra `node conv/lines2.mjs` ve `node conv/say.mjs`.
+1. **Ses:** Kullanıcı farklı anlatıcılar istedi. Dört anlatıcı var: rehber, abla, dede, agabey (`conv/ref/`, yapay seslerden üretildi). `conv/ses_is.json` değişip gönderilince `ses.yml` listedeki paketleri okur ve `conv/ses/<ayar>/` altına koyar; `rapor_*.json` bakılır, `python3 conv/yama.py <dil> <ayar>/<paket>` kısa cevapları, rakamları ve hatalı parçaları düzeltip `conv/v4/` içine koyar, `mkvoice.py` çalıştırılır, `conv/ses` silinir. Yeni metinlerden sonra `node conv/lines2.mjs` ve `node conv/say.mjs`.
 2. **Daha kaliteli filmler:** GitHub Actions makinelerinde yüksek kalitede kare kare işlenip video olarak eklenmesi. GitHub Pages sitesi en çok 1 GB olabilir.
-3. Siyer oynanabilir bölümleri, sonra Osmanlı ve Türk tarihi bölümleri. (Hz. Musa ile Zemzem ve Fil Olayı bölümleri yapıldı; sırada doğum ve çocukluk, Hira, hicret.)
+3. Siyer oynanabilir bölümleri, sonra Osmanlı ve Türk tarihi bölümleri. (Hz. Musa ile Zemzem ve Fil Olayı bölümleri yapıldı; Doğum ve çocukluk da yapıldı; sırada Hira, hicret.)
 
 ## Bilinen sınırlar
 - Depo **herkese açık** (kullanıcının seçimi). Oyun https://muhammedlky.github.io/nur-yolu/ adresinde; `main` dalına `game/` değişikliği gidince `site.yml` günceller. Depoya gizli bilgi koyma.

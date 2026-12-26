@@ -51,6 +51,8 @@ meryem:Hz. Meryem|Mary|Марьям
 isa:Hz. İsa|Jesus|Иса
 rasul:Peygamberimiz ﷺ|Our Prophet ﷺ|Наш Пророк ﷺ
 hatice:Hz. Hatice annemiz|Our mother Khadija|Мать наша Хадиджа
+halime:Halime, sütannesi|Halima, his nurse|Халима, кормилица
+crasul:Peygamberimiz ﷺ (çocukken)|Our Prophet ﷺ as a child|Наш Пророк ﷺ ребёнком
 dede:Abdülmuttalib|Abdulmuttalib|Абдульмутталиб
 melek:Melek|The angel|Ангел
 cebrail:Melek Cebrail|Angel Gabriel|Ангел Джибриль
@@ -87,6 +89,9 @@ kaz:kaz:Kuyuyu arıyor, kazıyor|Digging for the well|Копает колоде�
 yol:yol:Yol gösteriyor|Showing the way|Показывает путь
 ayri:sev:Haksızlığı durduruyor|Stopping the injustice|Прекращает несправедливость
 koru:sabir:Kâbe'nin yanında bekliyor|Waiting by the Kaaba|Ждёт у Каабы
+kucak:bebek:Kucağında bebek Peygamberimiz ﷺ|Holding our Prophet ﷺ as a baby|Держит малыша, нашего Пророка ﷺ
+bak:sev:Koyunlarına bakıyor|Caring for her sheep|Заботится об овцах
+kuzu:sev:Kuzularla ilgileniyor|Looking after the lambs|Присматривает за ягнятами
 kir:bebek:Sepette, güvende|Safe in the chest|В сундуке, в безопасности`.split('\n').map(l=>{const [k,i,...t]=l.split(':');return [k,{i,t:t.join(':').split('|')}]}));
 // film cümlesi → ışıktaki kişi/iş. Listede olmayan cümlede ışık çıkmaz: adı bilinmeyen ışık çocuğu şaşırtır.
 export const WHO=Object.fromEntries(`p1.2 adem/anlat
@@ -158,6 +163,6 @@ const V=new T.Vector3();
 // ışığın ya da bir yerin üstünde duran etiket; uzaklaşınca okunur boyda kalır
 export function etiket(ad,is,{y=2.5,k=1,kat=0}={}){const m=new T.SpriteMaterial({transparent:true,depthTest:false,depthWrite:false,fog:false,toneMapped:false}),s=new T.Sprite(m);s.renderOrder=90;s.position.y=y;s.center.set(.5,-kat);s.userData.noRef=true;
  s.userData.yaz=(i,n)=>{const f=yuz(ad,i,n);m.map=f.t;m.needsUpdate=true;s.userData.f=f};s.userData.yaz(is);
- s.onBeforeRender=(R,sc,cam)=>{const f=s.userData.f,d=s.getWorldPosition(V).distanceTo(cam.position),fo=Math.tan(cam.fov*Math.PI/360),h=clamp(d*fo*.22,.34,4.2)*f.h*k*Math.min(1,cam.aspect*.85);if(Math.abs(s.scale.y-h)>.004)s.scale.set(h*f.a,h,1);m.opacity=clamp((d-1.2)/1.2)*clamp((75-d)/12)};return s}
+ s.onBeforeRender=(R,sc,cam)=>{const f=s.userData.f,d=s.getWorldPosition(V).distanceTo(cam.position),fo=Math.tan(cam.fov*Math.PI/360),h=clamp(d*fo*.22,.34,4.2)*f.h*k*Math.min(1,cam.aspect*.85);if(Math.abs(s.scale.y-h)>.004){s.scale.set(h*f.a,h,1);s.updateMatrixWorld()}m.opacity=clamp((d-1.2)/1.2)*clamp((75-d)/12)};return s}
 // ---- ilk karşılaşmada kısa açıklama ----
 export function isikNe(lang,oku,sus){if(store.get('isik'))return Promise.resolve();dil(lang);const L=LI[lang];return new Promise(r=>{const e=document.createElement('section');e.id='isik';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-labelledby','isb');e.innerHTML='<div class="card"><div class="isr" aria-hidden="true"><div class="ish"><img alt=""><i></i></div><div class="isg"><i></i></div></div><h2 id="isb"></h2><p></p><p></p><button class="pri"></button></div>';e.querySelector('img').src=yuz('hacer','kos').t.image.toDataURL();const [h,p,q,b]=['h2','p','p+p','button'].map(s=>e.querySelector(s));h.textContent=NE.b[L];p.textContent=NE.p[L];q.textContent=NE.q[L];b.textContent=NE.t[L];b.onclick=()=>{store.set('isik',1);sus?.();e.remove();r(1)};document.body.append(e);b.focus();oku?.()})}

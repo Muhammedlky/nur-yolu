@@ -1,7 +1,7 @@
 // Arka plan: her hikâyenin kendi sahnelerinden derinlikli, kamerası sürekli süzülen kareler. Döngü ek yeri yoktur.
 import {STORY} from './stories.js';
 let cur=null;
-const PL={adem:'p1',idris:'p2',nuh:'p3',hud:'p4',salih:'p5',ibrahim:'p6',lut:'p7',ismail:'p8',ishak:'p9',yakub:'p10',yusuf:'p11',suayb:'p12',musa:'p13',fil:'s4'},ALT=['s13','s17','p17','t7','s1','p15','t3','p24','p12','t5'];
+const PL={adem:'p1',idris:'p2',nuh:'p3',hud:'p4',salih:'p5',ibrahim:'p6',lut:'p7',ismail:'p8',ishak:'p9',yakub:'p10',yusuf:'p11',suayb:'p12',musa:'p13',fil:'s4',dogum:'s6'},ALT=['s13','s17','p17','t7','s1','p15','t3','p24','p12','t5'];
 const SETS=Object.fromEntries(Object.keys(STORY).map(k=>[STORY[k].v,k]).reverse());
 export const vid=e=>e.les?(e.L.v&&SETS[e.L.v]||ALT[parseInt(e.id.slice(1))%10]):e.id;
 const key=v=>STORY[v]||/^[pst]\d+$/.test(v)?v:PL[v]||SETS[v]||'s13';

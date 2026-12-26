@@ -4,7 +4,7 @@ import {Person,loadPeople,needBases,setEra,eraBases} from './actors.js';
 import * as S from './sound.js';
 import {SAY as S1,UI as U1} from './text.js';import {SAY2,WORDS} from './text2.js';import {AR,oku} from './arapca.js';import {UI2} from './ui2.js';import {SAY3,UI3,WORDS3} from './text3.js';import {motes,flock,CINE} from './fx.js';
 import {EffectComposer} from '../lib/ek.js';import {RenderPass} from '../lib/ek.js';import {UnrealBloomPass} from '../lib/ek.js';import {OutputPass} from '../lib/ek.js';import {ShaderPass} from '../lib/ek.js';import {N8AOPass} from '../lib/ek.js';import {VolFog,REF} from './optics.js';
-if(!WORDS.some(w=>w.id=='misafir'))WORDS.push(...WORDS3);export const SAY={...S1,...SAY2,...SAY3},UI={...U1,...UI2,...UI3};export const PACK={l:'lut',m:'ismail',k:'ishak',y:'yakub',j:'yusuf',w:'suayb',x:'musa',z:'fil',a:'adem',i:'idris',n:'nuh',u:'hud',s:'salih',b:'ibrahim'};
+if(!WORDS.some(w=>w.id=='misafir'))WORDS.push(...WORDS3);export const SAY={...S1,...SAY2,...SAY3},UI={...U1,...UI2,...UI3};export const PACK={l:'lut',m:'ismail',k:'ishak',y:'yakub',j:'yusuf',w:'suayb',x:'musa',z:'fil',d:'dogum',a:'adem',i:'idris',n:'nuh',u:'hud',s:'salih',b:'ibrahim'};
 const $=i=>document.getElementById(i);const LI={tr:0,en:1,ru:2};
 export const store={get(k,d){try{return JSON.parse(localStorage.getItem('nuryolu_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('nuryolu_'+k,JSON.stringify(v))}catch{}}};
 export class Game{
