@@ -1,0 +1,25 @@
+{
+ "ses_sn": 176,
+ "is_sn": 2169,
+ "ortalama_dogruluk": 0.976,
+ "supheli": [
+  [
+   "k5",
+   0.88,
+   "Şu kurumuş vadiye bak.",
+   " Şükurmuş vaadiye bak."
+  ],
+  [
+   "k5",
+   0.76,
+   "Haydi, müjdeyi vadiye taşı.",
+   " Haydi müjde-i vaadiye taşı."
+  ],
+  [
+   "deep",
+   0.84,
+   "İshak'ın adı Kuran'da on yedi kez geçer.",
+   " İşhak'ın adı Kur'an'da 17 kez geçer."
+  ]
+ ]
+}

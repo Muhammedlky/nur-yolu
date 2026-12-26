@@ -1,0 +1,79 @@
+{
+ "ses_sn": 229,
+ "is_sn": 3351,
+ "ortalama_dogruluk": 0.96,
+ "supheli": [
+  [
+   "t1_0",
+   0.85,
+   "The Karluk Turks.",
+   " the Karloch Turks."
+  ],
+  [
+   "t2_1",
+   0.86,
+   "Evliya Chelebi.",
+   " Evliya Chela B."
+  ],
+  [
+   "t5_q",
+   0.87,
+   "What did Yunus Emre tell people about?",
+   " What did Eunice Emery tell people about?"
+  ],
+  [
+   "t5_1",
+   0.8,
+   "War.",
+   " war."
+  ],
+  [
+   "t7_0",
+   0.75,
+   "In Iznik.",
+   " in ISNIC."
+  ],
+  [
+   "t8_f",
+   0.81,
+   "Sultan Mehmed was twenty-one then.",
+   " Sultan Mehmed was 21 then."
+  ],
+  [
+   "t9_1",
+   0.88,
+   "Owner of the world.",
+   " owner of the world, Iyer."
+  ],
+  [
+   "t10_1",
+   0.55,
+   "Yunus Emre.",
+   " Eunice Emery."
+  ],
+  [
+   "t10_2",
+   0.53,
+   "Piri Reis.",
+   " Peer Erase."
+  ],
+  [
+   "t11_0",
+   0.62,
+   "Piri Reis.",
+   " Puriris."
+  ],
+  [
+   "t11_1",
+   0.78,
+   "Mehmed II.",
+   " memed ISN."
+  ],
+  [
+   "t11_2",
+   0.82,
+   "Osman Ghazi.",
+   " Ozmin Ghazi."
+  ]
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "ses_sn": 153,
+ "is_sn": 1279,
+ "ortalama_dogruluk": 0.988,
+ "supheli": [
+  [
+   "a1",
+   0.83,
+   "Welcome, little traveller!",
+   " Welcome little traveler!  Proveller!"
+  ],
+  [
+   "deep",
+   0.83,
+   "The prayer of repentance is in chapter seven, verse twenty-three.",
+   " The prayer of repentance is in chapter 7, verse 23."
+  ]
+ ]
+}

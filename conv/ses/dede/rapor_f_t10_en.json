@@ -1,0 +1,19 @@
+{
+ "ses_sn": 93,
+ "is_sn": 1953,
+ "ortalama_dogruluk": 0.963,
+ "supheli": [
+  [
+   "t10_1",
+   0.84,
+   "The architect Sinan made nearly four hundred works!",
+   " The architect Sinan made nearly 400 works."
+  ],
+  [
+   "t10_5",
+   0.81,
+   "The Suleimaniye was not only a mosque.",
+   " The Sulamenye was not only a mosque.  Preshty."
+  ]
+ ]
+}

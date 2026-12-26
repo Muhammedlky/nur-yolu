@@ -1,0 +1,31 @@
+{
+ "ses_sn": 117,
+ "is_sn": 1814,
+ "ortalama_dogruluk": 0.962,
+ "supheli": [
+  [
+   "u5",
+   0.81,
+   "Kum fırtınası geliyor!",
+   " Komfort nasıl geliyor?"
+  ],
+  [
+   "u6",
+   0.85,
+   "Başardın! Rüzgar yedi gece, sekiz gün esti.",
+   " Başardın! Rüzgar 7 gece 8 gün esti."
+  ],
+  [
+   "deep",
+   0.82,
+   "Kuran'ın on birinci suresi Hud adını taşır.",
+   " Kur'an'ın 11.suresi hud adını taşır."
+  ],
+  [
+   "deep",
+   0.77,
+   "Kırk altıncı surenin adı da Ahkaf'tır.",
+   " 46. surenin adı da ahkaftır."
+  ]
+ ]
+}

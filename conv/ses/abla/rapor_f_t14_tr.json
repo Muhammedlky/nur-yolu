@@ -1,0 +1,19 @@
+{
+ "ses_sn": 111,
+ "is_sn": 1476,
+ "ortalama_dogruluk": 0.976,
+ "supheli": [
+  [
+   "t14_1",
+   0.86,
+   "Tekerlekleri gıcır gıcır öter.",
+   " Tekerlekleri gücür gücür öter."
+  ],
+  [
+   "t14_6",
+   0.87,
+   "29 Ekim 1923'te Türkiye Cumhuriyeti kuruldu.",
+   " İKIN 9 Ekim 1939'ü Türkiye Cumhuriyeti kuruldu."
+  ]
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "ses_sn": 96,
+ "is_sn": 1826,
+ "ortalama_dogruluk": 0.972,
+ "supheli": [
+  [
+   "s15_1",
+   0.87,
+   "With about fourteen hundred friends, dressed as pilgrims, he set out to visit the Kaaba.",
+   " With about 1400 friends dressed as pilgrims, he set out to visit the Kaaba."
+  ],
+  [
+   "s15_2",
+   0.88,
+   "It is called the Treaty of Hudaybiyya.",
+   " It is called the Treaty of Hadeibaya."
+  ],
+  [
+   "s15_4",
+   0.82,
+   "Our Prophet came to Mecca with ten thousand people.",
+   " Our prophet came to Mecca with 10,000 people."
+  ]
+ ]
+}

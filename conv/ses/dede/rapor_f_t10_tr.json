@@ -1,0 +1,19 @@
+{
+ "ses_sn": 102,
+ "is_sn": 948,
+ "ortalama_dogruluk": 0.972,
+ "supheli": [
+  [
+   "t10_1",
+   0.85,
+   "Mimar Sinan dört yüze yakın eser yaptı!",
+   " Mimar Sinan 400'e yakın eser yaptı."
+  ],
+  [
+   "t10_1",
+   0.83,
+   "Kanuni kırk altı yıl hüküm sürdü.",
+   " Kanunik 46 yıl hüküm sürdü."
+  ]
+ ]
+}

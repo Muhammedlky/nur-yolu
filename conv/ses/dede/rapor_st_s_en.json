@@ -1,0 +1,91 @@
+{
+ "ses_sn": 360,
+ "is_sn": 7936,
+ "ortalama_dogruluk": 0.957,
+ "supheli": [
+  [
+   "s1_0",
+   0.62,
+   "Zamzam.",
+   " Sam Sam."
+  ],
+  [
+   "s5_1",
+   0.83,
+   "High walls.",
+   " High walls, eye."
+  ],
+  [
+   "s6_0",
+   0.8,
+   "Halima.",
+   " Halima"
+  ],
+  [
+   "s6_1",
+   0.8,
+   "Khadija.",
+   " Khadija."
+  ],
+  [
+   "s6_2",
+   0.4,
+   "Fatima.",
+   " Fatima.  Fatima."
+  ],
+  [
+   "s7_1",
+   0.62,
+   "A neighbour.",
+   " A neighbor, a neighbor."
+  ],
+  [
+   "s7_2",
+   0.3,
+   "Nobody.",
+   " nobody  way and to"
+  ],
+  [
+   "s9_1",
+   0.35,
+   "Run.",
+   " Run.  Run."
+  ],
+  [
+   "s10_1",
+   0.8,
+   "China.",
+   " China."
+  ],
+  [
+   "s10_2",
+   0.8,
+   "India.",
+   " India"
+  ],
+  [
+   "s12_1",
+   0.8,
+   "Let us run away.",
+   " Let us run away."
+  ],
+  [
+   "s14_1",
+   0.8,
+   "An enemy.",
+   " an enemy"
+  ],
+  [
+   "s17_1",
+   0.8,
+   "Ali.",
+   " Ali"
+  ],
+  [
+   "s17_2",
+   0.66,
+   "Uthman.",
+   " youthman"
+  ]
+ ]
+}

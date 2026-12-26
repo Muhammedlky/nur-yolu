@@ -1,0 +1,25 @@
+{
+ "ses_sn": 204,
+ "is_sn": 2941,
+ "ortalama_dogruluk": 0.976,
+ "supheli": [
+  [
+   "h3_0_1",
+   0.51,
+   "be upon you",
+   " Be upon you.  Be upon"
+  ],
+  [
+   "h5_0",
+   0.63,
+   "You have a sandwich.",
+   " You have a sandwich.  They have a sandwich."
+  ],
+  [
+   "h7_1",
+   0.84,
+   "You are very angry!",
+   " You are very angry.  Angry."
+  ]
+ ]
+}
