@@ -89,6 +89,9 @@ kaz:kaz:Kuyuyu arıyor, kazıyor|Digging for the well|Копает колоде�
 yol:yol:Yol gösteriyor|Showing the way|Показывает путь
 ayri:sev:Haksızlığı durduruyor|Stopping the injustice|Прекращает несправедливость
 koru:sabir:Kâbe'nin yanında bekliyor|Waiting by the Kaaba|Ждёт у Каабы
+baris:sev:Herkesi barıştırıyor|Making peace|Мирит людей
+ortu:sev:Onu örtüyor, teselli ediyor|Covering and comforting him|Укрывает и утешает его
+magara:dag:Düşünüyor, ibadet ediyor|Thinking and worshipping|Размышляет и поклоняется
 kucak:bebek:Kucağında bebek Peygamberimiz ﷺ|Holding our Prophet ﷺ as a baby|Держит малыша, нашего Пророка ﷺ
 bak:sev:Koyunlarına bakıyor|Caring for her sheep|Заботится об овцах
 kuzu:sev:Kuzularla ilgileniyor|Looking after the lambs|Присматривает за ягнятами

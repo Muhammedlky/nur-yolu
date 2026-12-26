@@ -27,20 +27,23 @@ def oku(x,sid,kid):
 for it in sys.argv[2:]:
     ay,ch=it.split('/'); b=f'conv/ses/{ay}/{ch}_{lg}'
     if not os.path.exists(b+'.mp3'): print('YOK',it,lg); continue
-    J=json.load(open(b+'.json')); A=dec(b+'.mp3'); rp=json.load(open(f'conv/ses/{ay}/rapor_{ch}_{lg}.json')); kotu=set()
+    J=json.load(open(b+'.json')); A=dec(b+'.mp3'); rp=json.load(open(f'conv/ses/{ay}/rapor_{ch}_{lg}.json')); kotu={}
     for k,q,x,h in rp['supheli']:
-        if max(difflib.SequenceMatcher(None,nz(z),nz(h)).ratio() for z in(x,yaz(lg,x)))<.9: kotu.add((k,x))
+        e=max(difflib.SequenceMatcher(None,nz(z),nz(h)).ratio() for z in(x,yaz(lg,x)))
+        if e<.82: kotu[(k,x)]=e
     N={};buf=[];pos=0;say=0;dus=[];ref=np.median([rms(A[int((v[0]+o[0])*SR):int((v[0]+o[0]+o[1])*SR)]) for v in list(J.values())[:40] for o in v[2]])
     for k,v in J.items():
-        o=L[ch][k]; s=norm(o['t'][li]); kid=o['v']=='c'; mg=[]
+        o=L[ch].get(k) or L[{'qx':'quiz','wx':'words'}[ch]][k]; s=norm(o['t'][li]); kid=o['v']=='c'; mg=[]
         for x in [x for x in re.split(r'(?<=[.!?])\s+',s) if x]:
             if mg and len(mg[-1])<18: mg[-1]+=' '+x
             else: mg.append(x)
         assert len(mg)==len(v[2]),(ch,k); parts=[];off=[];n=0
         for x,(st,du,_) in zip(mg,v[2]):
             a=A[int((v[0]+st)*SR):int((v[0]+st+du)*SR)]
-            if re.search(r'\d',x) or len(x)<20 or (k,x) in kotu:
-                q,c,h=oku(x,1 if kid else SID[ay],kid); a=np.clip(c*(ref/max(rms(c),1e-3)),-.95,.95); say+=1
+            if re.search(r'\d',x) or (len(x)<20 and ch[:2] in('qu','qx','wx','wo','st')) or (k,x) in kotu:
+                q,c,h=oku(x,1 if kid else SID[ay],kid)
+                if (k,x) in kotu and q<kotu[(k,x)]+.05: c=None   # düzelmediyse anlatıcının kendi kaydı kalır
+                if c is not None: a=np.clip(c*(ref/max(rms(c),1e-3)),-.95,.95); say+=1
                 if q<.8: dus.append([k,round(q,2),x,h.strip()[:60]])
             g=np.zeros(int(SR*(.5 if x[-1] in '?!' else .4)),np.float32); off.append([round(n/SR,2),round(len(a)/SR,2),len(x)]); parts+=[a,g]; n+=len(a)+len(g)
         a=np.concatenate(parts); N[k]=[round(pos/SR,2),round(len(a)/SR,2),off]; a=np.concatenate([a,np.zeros(int(SR*.25),np.float32)]); buf.append(a); pos+=len(a)

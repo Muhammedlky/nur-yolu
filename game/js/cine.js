@@ -1,7 +1,7 @@
 // Arka plan: her hikâyenin kendi sahnelerinden derinlikli, kamerası sürekli süzülen kareler. Döngü ek yeri yoktur.
 import {STORY} from './stories.js';
 let cur=null;
-const PL={adem:'p1',idris:'p2',nuh:'p3',hud:'p4',salih:'p5',ibrahim:'p6',lut:'p7',ismail:'p8',ishak:'p9',yakub:'p10',yusuf:'p11',suayb:'p12',musa:'p13',fil:'s4',dogum:'s6'},ALT=['s13','s17','p17','t7','s1','p15','t3','p24','p12','t5'];
+const PL={adem:'p1',idris:'p2',nuh:'p3',hud:'p4',salih:'p5',ibrahim:'p6',lut:'p7',ismail:'p8',ishak:'p9',yakub:'p10',yusuf:'p11',suayb:'p12',musa:'p13',fil:'s4',dogum:'s6',hira:'s9'},ALT=['s13','s17','p17','t7','s1','p15','t3','p24','p12','t5'];
 const SETS=Object.fromEntries(Object.keys(STORY).map(k=>[STORY[k].v,k]).reverse());
 export const vid=e=>e.les?(e.L.v&&SETS[e.L.v]||ALT[parseInt(e.id.slice(1))%10]):e.id;
 const key=v=>STORY[v]||/^[pst]\d+$/.test(v)?v:PL[v]||SETS[v]||'s13';
@@ -17,8 +17,10 @@ function prog(){const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s)
 if(gl){prog();cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',()=>{for(const k in C)delete C[k];prog();const v=cur;cur=null;A=B=null;v&&show(v)})}
 const SH={},crop=(i,n)=>{const h=i.naturalHeight/3|0,c=document.createElement('canvas');c.width=i.naturalWidth;c.height=h;c.getContext('2d').drawImage(i,0,n*h,c.width,h,0,0,c.width,h);return c};
 const C={},img=s=>new Promise((r,j)=>{const i=new Image();i.onload=()=>(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(()=>r(i));i.onerror=j;i.src=s});
+// renk ve derinlik karesi tek dosyada: renkli jpg + derinlik jpg + son 4 bayt derinliğin boyu
+const cift=async s=>{const b=await(await fetch(s)).arrayBuffer(),n=b.byteLength-4,k=new DataView(b).getUint32(n);return Promise.all([[0,n-k],[n-k,n]].map(async([p,q])=>{const u=URL.createObjectURL(new Blob([b.slice(p,q)],{type:'image/jpeg'}));try{return await img(u)}finally{URL.revokeObjectURL(u)}}))};
 const tx=i=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,i);for(const [k,v] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);return t};
-let use=[];const load=k=>C[k]??=(async()=>{const [id,n]=k.split('_'),[c,d]=await(SH[id]??=Promise.all([img(`hero/${id}.jpg`),img(`hero/${id}d.jpg`)]));for(const q in SH)if(q!==id&&q!==cur&&Object.keys(SH).length>4)delete SH[q];const o={k,c:tx(crop(c,+n)),d:tx(crop(d,+n)),s:(Math.random()*4|0)};use.push(k);while(use.length>9){const q=use.find(x=>x!==A?.k&&x!==B?.k&&x!==k);if(!q)break;use.splice(use.indexOf(q),1);const w=C[q];delete C[q];w?.then(o=>{gl.deleteTexture(o.c);gl.deleteTexture(o.d)})}return o})().catch(()=>{delete C[k];delete SH[k.split('_')[0]];return null});
+let use=[];const load=k=>C[k]??=(async()=>{const [id,n]=k.split('_'),[c,d]=await(SH[id]??=cift(`hero/${id}.jpg`));for(const q in SH)if(q!==id&&q!==cur&&Object.keys(SH).length>4)delete SH[q];const o={k,c:tx(crop(c,+n)),d:tx(crop(d,+n)),s:(Math.random()*4|0)};use.push(k);while(use.length>9){const q=use.find(x=>x!==A?.k&&x!==B?.k&&x!==k);if(!q)break;use.splice(use.indexOf(q),1);const w=C[q];delete C[q];w?.then(o=>{gl.deleteTexture(o.c);gl.deleteTexture(o.d)})}return o})().catch(()=>{delete C[k];delete SH[k.split('_')[0]];return null});
 // her karenin kendi kamera hareketi: yana süzülme, yaklaşma, uzaklaşma, yükselme
 const view=(o,s)=>{const k=Math.min(1.3,s/9),M=[[-.02,.004,.0,.02,-.002,.05],[.018,0,.075,-.014,.004,.0],[.006,-.011,.01,-.004,.012,.06],[-.012,.006,.085,.016,0,.015]][o.s];return [M[0]+(M[3]-M[0])*k-ex*.022,M[1]+(M[4]-M[1])*k+ey*.014,M[2]+(M[5]-M[2])*k]};
 async function swap(k,dur){if(!gl)return;const v=cur,o=await load(k);if(!o||cur!==v)return;if(B===o)return;A=mix<.5&&A?A:B;if(A)A.t1=A.t;B=o;o.t=0;mix=A?0:1;mixT=dur;shotT=0;kick();load(`${key(v)}_${(shot+1)%3}`)}

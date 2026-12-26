@@ -1,10 +1,11 @@
-# conv/hero.py'nin tek tek karelerini birleştirir: <id>.jpg, <id>d.jpg, cards.jpg, kapi.jpg. Tek kareleri siler.
+# conv/hero.py'nin tek tek karelerini birleştirir: <id>.jpg (içinde derinlik de var), cards.jpg, kapi.jpg. Tek kareleri siler.
 import os,glob;from PIL import Image,ImageOps
 G='game/hero/'; IDS=[f'p{i}' for i in range(1,26)]+[f's{i}' for i in range(1,18)]+[f't{i}' for i in range(1,15)]
 for i in IDS:
     if not all(os.path.exists(f'{G}{i}_{k}{d}.jpg') for k in range(3) for d in ('','d')): print('eksik',i); continue
     for d,w,h,q in (('',1600,900,80),('d',800,450,80)):
         S=Image.new('RGB',(w,h*3)); [S.paste(Image.open(f'{G}{i}_{k}{d}.jpg').convert('RGB').resize((w,h),Image.LANCZOS),(0,k*h)) for k in range(3)]; S.save(f'{G}{i}{d}.jpg',quality=q,optimize=True,progressive=True)
+    A,B=(open(f'{G}{i}{d}.jpg','rb').read() for d in ('','d')); open(f'{G}{i}.jpg','wb').write(A+B+len(B).to_bytes(4,'big')); os.remove(f'{G}{i}d.jpg')   # tek dosya: renk + derinlik + boy (cine.js cift())
 C=Image.new('RGB',(720,135*len(IDS)))
 for r,i in enumerate(IDS): C.paste(Image.open(f'{G}{i}.jpg').resize((240,405),Image.LANCZOS) .crop((0,0,240,135)),(0,r*135)); s=Image.open(f'{G}{i}.jpg').resize((240,405),Image.LANCZOS); [C.paste(s.crop((0,k*135,240,k*135+135)),(k*240,r*135)) for k in range(3)]
 C.save(G+'cards.jpg',quality=78,optimize=True)
