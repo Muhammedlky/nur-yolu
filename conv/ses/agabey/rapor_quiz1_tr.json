@@ -1,0 +1,85 @@
+{
+ "ses_sn": 162,
+ "is_sn": 2956,
+ "ortalama_dogruluk": 0.918,
+ "supheli": [
+  [
+   "adem0_2",
+   0.8,
+   "Demir işlemeyi.",
+   " Demir işlemeyi."
+  ],
+  [
+   "adem1_0",
+   0.8,
+   "Kibirlendiği için.",
+   " kibirlendiği için."
+  ],
+  [
+   "idris1_0",
+   0.68,
+   "Terzilik.",
+   " tarzilik."
+  ],
+  [
+   "idris2_0",
+   0.8,
+   "Kuzeyi.",
+   " Kuzi."
+  ],
+  [
+   "idris2_1",
+   0.77,
+   "Doğuyu.",
+   " Doğuyor."
+  ],
+  [
+   "idris2_2",
+   0.8,
+   "Güneyi.",
+   " Güneyi."
+  ],
+  [
+   "nuh0_1",
+   0.51,
+   "40 yıl.",
+   " Kırkil"
+  ],
+  [
+   "nuh1_0",
+   0.47,
+   "Cudi'ye.",
+   " Jodiye"
+  ],
+  [
+   "nuh2_0",
+   0.8,
+   "Birer çift olarak.",
+   " birer çift olarak."
+  ],
+  [
+   "nuh2_1",
+   0.8,
+   "Tek tek.",
+   " Tek tek."
+  ],
+  [
+   "hud0_q",
+   0.88,
+   "Ad kavmi neyle övünüyordu?",
+   " At Kamin ele övünüyordu."
+  ],
+  [
+   "hud1_1",
+   0.67,
+   "Kar.",
+   " Kaş."
+  ],
+  [
+   "salih1_2",
+   0.8,
+   "Bir balık.",
+   " Bir balık."
+  ]
+ ]
+}

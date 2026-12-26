@@ -1,0 +1,85 @@
+{
+ "ses_sn": 138,
+ "is_sn": 2366,
+ "ortalama_dogruluk": 0.934,
+ "supheli": [
+  [
+   "gismail0_1",
+   0.68,
+   "Bağırarak.",
+   " Bararak"
+  ],
+  [
+   "gismail0_2",
+   0.8,
+   "Kovalayarak.",
+   " Kovalayarak."
+  ],
+  [
+   "gismail1_1",
+   0.8,
+   "Et.",
+   " et."
+  ],
+  [
+   "gyakub0_2",
+   0.8,
+   "Hud'un.",
+   " Hodun."
+  ],
+  [
+   "gyakub1_2",
+   0.8,
+   "Tüccarlara.",
+   " Tüccarlara"
+  ],
+  [
+   "gyusuf0_2",
+   0.67,
+   "Deftere yaz.",
+   " Defter e yas."
+  ],
+  [
+   "gyusuf1_0",
+   0.82,
+   "Başağında.",
+   " Baş anda."
+  ],
+  [
+   "gyusuf1_2",
+   0.77,
+   "Kumun üstünde.",
+   " Komunist ünde."
+  ],
+  [
+   "gsuayb0_1",
+   0.85,
+   "Bir taraf ağır.",
+   " Bir taraf aş."
+  ],
+  [
+   "gsuayb1_2",
+   0.8,
+   "Vazgeçti.",
+   " vazgeçti."
+  ],
+  [
+   "gmusa0_2",
+   0.75,
+   "Bir ağaca.",
+   " Bir aja!"
+  ],
+  [
+   "gmusa1_2",
+   0.72,
+   "Gemide.",
+   " Gemi de"
+  ],
+  [
+   "gfil0_1",
+   0.8,
+   "Büyük bir ağaç.",
+   " Büyük bir ağaç."
+  ]
+ ]
+}

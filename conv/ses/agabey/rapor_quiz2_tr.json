@@ -1,0 +1,55 @@
+{
+ "ses_sn": 163,
+ "is_sn": 2471,
+ "ortalama_dogruluk": 0.94,
+ "supheli": [
+  [
+   "ibrahim1_0",
+   0.8,
+   "Yedi.",
+   " YEDİ"
+  ],
+  [
+   "ibrahim1_1",
+   0.8,
+   "Üç.",
+   " Üç."
+  ],
+  [
+   "ibrahim1_2",
+   0,
+   "On.",
+   ""
+  ],
+  [
+   "ibrahim2_2",
+   0.6,
+   "Hz. Nuh.",
+   " Hazat Nuh."
+  ],
+  [
+   "lut0_0",
+   0.8,
+   "Melekler.",
+   " Melekler."
+  ],
+  [
+   "ismail0_2",
+   0.8,
+   "Bir mektupla.",
+   " Bir mektupla."
+  ],
+  [
+   "ishak0_1",
+   0.8,
+   "Yemek soğuktu.",
+   " Yemek soğuktu."
+  ],
+  [
+   "ishak2_1",
+   0.8,
+   "Hazreti Nuh.",
+   " Hazreti Nuh."
+  ]
+ ]
+}
