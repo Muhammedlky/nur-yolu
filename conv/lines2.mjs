@@ -5,4 +5,5 @@ N.words={...L.words};for(const w of t.WORDS3)N.words[w.id]={t:w.t.map((x,i)=>x+'
 const pack=(pk,key,q)=>{(N[pk]??={})[key+'_q']={t:q.q,v:0};q.o.forEach((o,i)=>N[pk][key+'_'+i]={t:o.map(x=>x.replace(/[.!?]?$/,'.')),v:0})};
 const Q={...t1.QUIZ,...t2.QUIZ2,...t.QUIZ3};for(const c in Q)Q[c].forEach((q,i)=>pack('quiz',c+i,q));for(const c in t.GATE)t.GATE[c].forEach((q,i)=>pack('quiz','g'+c+i,q));
 for(const id in STORY){const s=STORY[id],pk='st_'+id[0];(N[pk]??={})[id+'_h']={t:s.h,v:9};pack(pk,id,s.q);N[pk][id+'_f']={t:s.f,v:0}}
+const {NE}=await import(J+'text6.js');if(NE)N.isik={ne:{t:NE.p.map((x,i)=>x+' '+NE.q[i]),v:0}};
 const all={...L,...N};fs.writeFileSync(process.cwd()+'/conv/lines.json',JSON.stringify(all));for(const k in all)console.log(k,Object.keys(all[k]).length,Object.values(all[k]).reduce((a,b)=>a+b.t.join('').length,0));console.log(JSON.stringify(L.words.dua))

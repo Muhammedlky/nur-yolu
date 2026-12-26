@@ -7,7 +7,7 @@ def start(w=1100,h=640,ch=None,mobile=False,hero='girl',lang='tr',q=2,age='s'):
     p=sync_playwright().start(); b=p.chromium.launch(executable_path=EXE,args=['--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required'])
     g=b.new_page(viewport={'width':w,'height':h},has_touch=mobile,is_mobile=mobile) if mobile else b.new_page(viewport={'width':w,'height':h})
     g.on('console',lambda m:print('C',m.text[:900]) if m.type=='error' or m.type=='warning' and 'ReadPixels' not in m.text else None); g.on('pageerror',lambda e:print('ERR',str(e)[:900],(e.stack or '')[:500]))
-    g.add_init_script("localStorage.setItem('nuryolu_q','%d');localStorage.setItem('nuryolu_age','\"%s\"');"%(q,age)+"localStorage.setItem('nuryolu_hero','\"%s\"');localStorage.setItem('nuryolu_lang','\"%s\"')"%(hero,lang))
+    g.add_init_script("localStorage.setItem('nuryolu_isik','1');localStorage.setItem('nuryolu_q','%d');localStorage.setItem('nuryolu_age','\"%s\"');"%(q,age)+"localStorage.setItem('nuryolu_hero','\"%s\"');localStorage.setItem('nuryolu_lang','\"%s\"')"%(hero,lang))
     g.add_init_script("localStorage.setItem('nuryolu_seen',JSON.stringify(Object.fromEntries([...Array(25)].map((_,i)=>['p'+(i+1),1]))))")
     g.goto('http://localhost:8123/game/index.html'); g.wait_for_function('window.READY',timeout=45000); g.evaluate(JS)
     if ch is not None: 

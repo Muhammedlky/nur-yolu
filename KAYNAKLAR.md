@@ -13,6 +13,7 @@
 | Çalgı kayıtları | VSCO 2 Community Edition | CC0 |
 | Doğa sesleri | Moodist derlemesi | Pixabay Content License / CC0 |
 | Harita | Natural Earth | Kamu malı |
+| Işık etiketlerindeki simgeler | Phosphor Icons | MIT |
 
 The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
 

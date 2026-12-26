@@ -7,7 +7,7 @@ export const ringMt=(x,z,a=95,k=48)=>{const d=Math.hypot(x,z);return smooth(a,20
 export function scatter(g,name,n,seed,ok,hmin,hmax,o={}){if(g.q<2&&/Bush|Flower|Fern/.test(name))n=Math.round(n*(g.q?.55:.3));const r=rng(seed),l=[];for(let i=0,k=0;i<n&&k<n*14;k++){const R=(o.R||88)*Math.sqrt(r()),a=r()*6.283,x=(o.cx||0)+Math.cos(a)*R,z=(o.cz||0)+Math.sin(a)*R,y=g.h(x,z);const b=r(),c=r();if(!ok(x,z,y))continue;l.push([x,y,z,lerp(hmin,hmax,b),c*6.283]);i++;if(o.col)g.cols.push({x,z,r:o.col})}if(l.length)g.w.add(W.plants(name,l,o));return l}
 export const near=(x,z,l,d)=>l.some(p=>Math.hypot(x-p[0],z-p[1])<(p[2]||d));
 export const add=(g,o,x,z,ry=0,y=null)=>{o.position.set(x,y??g.h(x,z),z);o.rotation.y=ry;g.w.add(o);return o};
-export const setH=(g,h,o)=>{g.h=h;g.minY=o.minY??-99;g.lvl=o.level??-99;g.R0=o.R0;g.w.add(W.terrain(h,o));if(o.level!=null&&o.level>-50){const wt=W.water({level:o.level,h,size:300,seg:150,color:o.wc||'#1f5f62'});g.w.add(wt);g.upd.push((d,t)=>wt.material.userData.u.time.value=t)}};
+export const setH=(g,h,o)=>{g.h=h;g.minY=o.minY??-99;g.lvl=o.level??-99;g.R0=o.R0;g.w.add(W.terrain(h,o));if(o.level!=null&&o.level>-50){const wt=W.water({level:o.level,h,size:300,seg:150,color:o.wc||'#1f5f62'});g.w.add(wt);g.havuz=wt;g.upd.push((d,t)=>wt.material.userData.u.time.value=t)}};
 export const grass=(g,n,ok,tint)=>{const N=Math.round(n*[1.4,2.8,7][g.q]),r=rng(11);for(const [R,q] of [[34,.5],[84,.5]]){const l=[];for(let i=0,k=0;i<N*q&&k<N*3;k++){const d=R*Math.sqrt(r()),a=r()*6.283,x=Math.cos(a)*d,z=Math.sin(a)*d,y=g.h(x,z);if(!ok(x,z,y)||noise(x*.11,z*.11)+r()*.3<.3)continue;l.push([x,y,z,.15+r()*.22+noise(x*.07,z*.07)*.16,r()*6.283]);i++}if(l.length)g.w.add(W.meadow(l,tint))}};
 
 // ================= HZ. ÂDEM =================
