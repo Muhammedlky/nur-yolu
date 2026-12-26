@@ -1,5 +1,5 @@
 // Anlatım, müzik, efekt ve doğa sesleri
-import {VOICE} from './voices.js';import {SPR,LEN} from './sprite.js';import {ARS} from './arapca.js';
+import {VOICE,KBPS} from './voices.js';import {SPR,LEN} from './sprite.js';import {ARS} from './arapca.js';
 let C,master,wet,amb={},NB,mus;export const opt={voice:true,sfx:true,music:true,rate:1};
 export function unlock(){if(!C){try{C=new (window.AudioContext||window.webkitAudioContext)();master=C.createGain();master.gain.value=opt.sfx?.8:0;const lim=C.createDynamicsCompressor();lim.threshold.value=-10;lim.ratio.value=6;master.connect(lim).connect(C.destination);
   const n=C.sampleRate*1.6|0,ir=C.createBuffer(2,n,C.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);let lp=0;for(let i=0;i<n;i++){const k=i/n;lp+=(Math.random()*2-1-lp)*(.75-.6*k);d[i]=lp*Math.exp(-5.8*k)*(i<C.sampleRate*.012?0:1)}for(const [t,a] of [[.013,.7],[.021,.5],[.034,.42],[.047,.3],[.068,.22]])d[(t+(c?.003:0))*C.sampleRate|0]+=a}const cv=C.createConvolver();cv.buffer=ir;wet=C.createGain();wet.gain.value=.22;wet.connect(cv).connect(master);
@@ -41,8 +41,23 @@ export const fx={
 export function tick(dt){if(!C)return;const sp=cur?.on&&!cur.pausing;duck+=((sp?.42:1)-duck)*Math.min(1,dt*3);if(mus)mus.gain.value=opt.music?MV*duck:0;}
 // ---- anlatım ----
 const els=[new Audio(),new Audio()];els.forEach(e=>{e.preload='auto'});const blobs={};let cur=null,side=null;
-export const loadVoice=k=>blobs[k]??=fetch('audio/'+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(()=>{delete blobs[k];return null});
-async function run(el,me,m){const u=await loadVoice(me.k);if(me.done||!u){me.done=true;return me}try{if(el.dataset.k!==me.k){el.src=u;el.dataset.k=me.k;await new Promise(r=>{const q=setTimeout(r,1500);el.addEventListener('loadedmetadata',()=>{clearTimeout(q);r()},{once:true})})}if(me.done)return me;el.preservesPitch=true;el.playbackRate=opt.rate;el.currentTime=m[0];me.end=m[0]+m[1];me.len=m[1];me.m=m;me.el=el;me.on=true;await el.play()}catch{me.on=false}return me}
+const tam={}; // bütünü inmiş paketler
+export const loadVoice=k=>blobs[k]??=fetch('audio/'+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>tam[k]=URL.createObjectURL(b)).catch(()=>{delete blobs[k];return null});
+// yalnız istenen cümle: paketler sabit hızlı mp3 (32 kHz, 36 ms kare) olduğundan cümlenin baytları hesaplanıp tek başına indirilir; ses paketin inmesini beklemez
+const HIZ={isik_tr:48,isik_en:48,isik_ru:48,arapca:64,...KBPS},BAS=45,KIR={},sira=[],KAY=.0345;
+const kirp=(k,m)=>KIR[k+m[0]]??=(async()=>{const F=HIZ[k]*4.5||180,f0=Math.max(0,Math.floor(m[0]/.036)-3),f1=Math.ceil((m[0]+m[1])/.036)+4,a=BAS+F*(1+f0),b=BAS+F*(1+f1);
+ const c=new AbortController(),r=await fetch('audio/'+k+'.mp3',{headers:{Range:`bytes=${a}-${b-1}`},signal:c.signal});if(!r.ok)throw 0;let u;
+ if(r.status==206)u=await r.arrayBuffer();
+ else{const R=r.body.getReader(),L=[];let n=0,d;while(n<b&&!(d=await R.read()).done){L.push(d.value);n+=d.value.length}const all=new Uint8Array(n);let o=0;for(const x of L){all.set(x,o);o+=x.length}u=all.slice(a,b);R.cancel().catch(()=>{})}
+ sira.push(k+m[0]);if(sira.length>24){const q=sira.shift();KIR[q]?.then(x=>x&&URL.revokeObjectURL(x.u));delete KIR[q]}
+ return {u:URL.createObjectURL(new Blob([u],{type:'audio/mpeg'})),at:m[0]-f0*.036+KAY}})().catch(()=>{delete KIR[k+m[0]];return null});
+export const _kirp=kirp;
+// sıradaki cümleyi önceden al; küçük paketin tamamı hemen, büyüğünki biraz sonra arkada iner
+const SI={},sirali=k=>SI[k]??=Object.values(VOICE[k]||{}).sort((a,b)=>a[0]-b[0]);
+const arka=(k,m)=>{const L=sirali(k),i=L.indexOf(m),z=L[L.length-1];if(!z)return;if(L[i+1])kirp(k,L[i+1]);setTimeout(()=>loadVoice(k),(z[0]+z[1])*(HIZ[k]||40)/8<700?600:14e3)};
+export const onden=(pack,lang)=>{const k=pack+'_'+lang,m=sirali(k)[0];if(m&&!tam[k])kirp(k,m)};
+export const hazirla=(pack,lang,id)=>{const k=pack+'_'+lang,m=VOICE[k]?.[id];if(m&&!tam[k]&&opt.voice)kirp(k,m)};
+async function run(el,me,m){const k=me.k;let u=tam[k],at=m[0],id=k;if(!u){const c=await kirp(k,m);if(c){u=c.u;at=c.at;id=k+m[0];if(el===els[0])arka(k,m)}else u=await loadVoice(k)}if(me.done||!u){me.done=true;return me}try{if(el.dataset.k!==id){el.src=u;el.dataset.k=id;await new Promise(r=>{const q=setTimeout(r,1500);el.addEventListener('loadedmetadata',()=>{clearTimeout(q);r()},{once:true})})}if(me.done)return me;el.preservesPitch=true;el.playbackRate=opt.rate;el.currentTime=at;me.at=at;me.end=at+m[1];me.len=m[1];me.m=m;me.el=el;me.on=true;await el.play()}catch{me.on=false}return me}
 // tarayıcıda doğal (nöral) bir ses varsa anlatımı o okur; yoksa kayıtlı ses çalar
 const SY=window.speechSynthesis,SAY={};let VS=[];const lv=()=>{try{VS=SY?.getVoices()||[]}catch{}};lv();SY?.addEventListener?.('voiceschanged',()=>{lv();natCb?.()});let natCb=null;export const onVoices=f=>natCb=f;
 export const natural=l=>{const c=VS.filter(v=>v.lang.toLowerCase().replace('_','-').startsWith(l)&&/natural|neural|premium|enhanced|siri/i.test(v.name));return c.find(v=>/Emel|Svetlana|Aria|Jenny|Ava/i.test(v.name))||c[0]||null};opt.nat=true;
@@ -52,13 +67,13 @@ export async function speak(pack,lang,id){hush();const k=pack+'_'+lang,m=VOICE[k
 // kelime açıklaması: ana anlatımı bozmadan ikinci kanaldan
 export async function speak2(pack,lang,id){hush2();const k=pack+'_'+lang,m=VOICE[k]?.[id];const me=side={k,id,done:false,on:false};if(await utter(me,pack,lang,id)||me.done&&me.tts)return me;me.done=side!==me;if(!m||me.done)return me;return run(els[1],me,m)}
 // kelimenin Arapça okunuşu: önce yavaş, sonra normal; bitince döner. on(1|2): kaçıncı okuyuş, 0: bitti
-export async function sayAr(id,on){hush2();const m=ARS[id],me=side={k:'arapca',id,done:false,on:false};if(!m||!opt.voice)return me;await run(els[1],me,m);await new Promise(r=>{let p=0;const f=()=>{fin(me,els[1]);const n=me.done||side!==me||!me.on?0:els[1].currentTime-m[0]<m[2]?1:2;if(n!=p)on?.(p=n);n?requestAnimationFrame(f):r()};f()});on?.(0);return me}
+export async function sayAr(id,on){hush2();const m=ARS[id],me=side={k:'arapca',id,done:false,on:false};if(!m||!opt.voice)return me;await run(els[1],me,m);await new Promise(r=>{let p=0;const f=()=>{fin(me,els[1]);const n=me.done||side!==me||!me.on?0:els[1].currentTime-me.at<m[2]?1:2;if(n!=p)on?.(p=n);n?requestAnimationFrame(f):r()};f()});on?.(0);return me}
 const fin=(v,el)=>{if(v&&v.on&&!v.tts&&!v.pausing&&(el.currentTime>=v.end||el.ended)){el.pause();v.on=false;v.done=true}};
 export const voiceTick=()=>{fin(cur,els[0]);fin(side,els[1])};
 export const hush=()=>{if(cur){if(cur.tts)SY.cancel();cur.on=false;cur.done=true;cur=null}els[0].pause()};
 export const hush2=()=>{if(side){if(side.tts)SY.cancel();side.on=false;side.done=true;side=null}els[1].pause()};
 export const pauseVoice=p=>{if(!cur?.on)return;cur.pausing=p;if(cur.tts){p?SY.pause():SY.resume();return}p?els[0].pause():els[0].play().catch(()=>{})};
 // o an okunan karakterin metindeki yeri (0–1): kelime kelime vurgu için
-export function progress(v){if(v?.tts&&v.on)return v.ci!=null?(v.ci+1)/v.n:Math.min(.99,(performance.now()-v.t0)/v.est);if(!v?.on||!v.m?.[2])return -1;const t=v.el.currentTime-v.m[0],o=v.m[2];let tot=0,at=0;for(const s of o)tot+=s[2]+1;let acc=0;for(const [a,d,n] of o){if(t>=a)at=acc+Math.min(1,(t-a)/d)*n;acc+=n+1}return at/tot}
+export function progress(v){if(v?.tts&&v.on)return v.ci!=null?(v.ci+1)/v.n:Math.min(.99,(performance.now()-v.t0)/v.est);if(!v?.on||!v.m?.[2])return -1;const t=v.el.currentTime-v.at,o=v.m[2];let tot=0,at=0;for(const s of o)tot+=s[2]+1;let acc=0;for(const [a,d,n] of o){if(t>=a)at=acc+Math.min(1,(t-a)/d)*n;acc+=n+1}return at/tot}
 
 export const started=()=>!!C;

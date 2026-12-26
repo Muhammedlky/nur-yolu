@@ -34,4 +34,7 @@ def yap(n):
 from concurrent.futures import ThreadPoolExecutor
 list(ThreadPoolExecutor(os.cpu_count()).map(yap,idx))
 idx={k:v[1] for k,v in sorted(idx.items())}
-open('game/js/voices.js','w').write('// Her cümlenin başlangıcı, süresi ve cümle içi zamanları (sn)\nexport const VOICE='+json.dumps(idx,separators=(',',':')).replace('}},"','}},\n"').replace('},"','},\n"')+';\n'); print(len(idx),[k for k in idx])
+def hiz(n):
+    h=open(f'game/audio/{n}.mp3','rb').read(60)[45:49]; assert h[0]==255 and (h[2]>>2&3)==2,('kare duzeni degisti (sound.js kirp)',n); return [0,32,40,48,56,64,80,96,112,128,160][h[2]>>4]
+K={n:hiz(n) for n in idx}; K={n:k for n,k in K.items() if k!=40}
+open('game/js/voices.js','w').write('// Her cümlenin başlangıcı, süresi ve cümle içi zamanları (sn)\nexport const VOICE='+json.dumps(idx,separators=(',',':')).replace('}},"','}},\n"').replace('},"','},\n"')+';\nexport const KBPS='+json.dumps(K)+';\n'); print(len(idx),[k for k in idx])
