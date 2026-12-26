@@ -4,7 +4,7 @@ const $=i=>document.getElementById(i);
 const COL=['#ffc25a','#57d6cf','#ff8f78'];
 // soruyu ve seçenekleri sırayla sesli oku; okunan seçenek parlar
 export async function readQ(g,pack,key,n,mark,alive){for(const k of ['q',...n]){if(!alive())return;const v=await S.speak2(pack,g.lang,key+'_'+k);if(!alive()){return}mark(k);if(!v.len){if(k=='q')await new Promise(r=>setTimeout(r,900));continue}await new Promise(r=>{const t=setInterval(()=>{S.voiceTick();if(v.done||!alive()){clearInterval(t);r()}},60)})}mark(null)}
-export async function gate(g,ch,i){await g.dinle();const fen=i==1;$('toast').hidden=true;const Q=GATE[ch][i],n=g.age=='s'?2:3,ord=[0,1,2].slice(0,n).sort(()=>Math.random()-.5);const p=g.p.o.position;g.obj(fen?'gate2':'gate');const por=innerWidth<innerHeight,sp=por?.3:.46,D=por?10.5:9;
+export async function gate(g,ch,i){await g.dinle();const fen=i==1&&g.p.o.visible;$('toast').hidden=true;const Q=GATE[ch][i],n=g.age=='s'?2:3,ord=[0,1,2].slice(0,n).sort(()=>Math.random()-.5);const p=g.p.o.position;g.obj(fen?'gate2':'gate');const por=innerWidth<innerHeight,sp=por?.3:.46,D=por?10.5:9;
  // önü açık bir yön bul
  let best=g.yaw+Math.PI,bs=1e9;for(let k=0;k<24;k++){const y=g.yaw+Math.PI+(k%2?1:-1)*Math.ceil(k/2)*.27;let c=Math.abs(k)*.12;for(let j=0;j<n;j++){const a=y+(j-(n-1)/2)*sp;for(const d of [3,6,D]){const x=p.x+Math.sin(a)*d,z=p.z+Math.cos(a)*d,h=g.h(x,z);if(h<g.minY+.1||Math.hypot(x,z)>(g.R0||92)-1)c+=20;c+=Math.max(0,Math.abs(h-p.y)-.9)*3;for(const q of g.cols)if(Math.hypot(x-q.x,z-q.z)<(q.r??Math.max(q.hx,q.hz))+1.1)c+=6}}if(c<bs){bs=c;best=y}}
  const L=document.createElement('div');L.id='gates';$('hud').append(L);const qd=document.createElement('div');qd.className='gq';qd.textContent=g.tx(Q.q);L.append(qd);S.fx.bowl();

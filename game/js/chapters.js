@@ -106,8 +106,9 @@ export const nuh={music:'adventure',mote:['#fff0c4',.45,[.7,.08,.3]],amb:{wind:.
   S.music('chase');
   // tufan
   g.sky.to('storm',2);g.rain.userData.k=1;S.ambience({wind:1,rain:1});S.fx.thunder();g.sky.flash=1;
+  await gate(g,'nuh',1);
   g.p.o.visible=false;const lv=W.water({level:-3,size:420,color:'#33524f',amp:.25});g.w.add(lv);let wy=-3;const fl=(dt,t)=>{wy+=dt*.62;lv.position.y=wy;lv.material.userData.u.time.value=t;if(Math.random()<dt*.12){S.fx.thunder();g.sky.flash=1}const f=Math.max(0,wy-2.6);A.position.y=h(0,-18)+.55+f;A.rotation.z=Math.sin(t*.7)*.012*Math.min(1,f)};g.upd.push(fl);g.np.forEach(n=>n.o.visible=false);
-  await gate(g,'nuh',1);await g.say('n7',{cam:[{a:[26,8,20],b:[34,13,24],l:[0,4,-18],m:[0,6,-18],d:18}]});await fade(1);
+  await g.say('n7',{cam:[{a:[26,8,20],b:[34,13,24],l:[0,4,-18],m:[0,6,-18],d:18}]});await fade(1);
   await sail(g);await fade(1);await judi(g);await fade(0);
   await g.say('n9',{cam:[{a:[58,34,60],b:[40,26,50],l:[0,17,0],m:[0,19,0],d:16}]});S.ambience({wind:.4,birds:.6});
   await g.say('n10',{cam:[{a:[-20,21,30],b:[-12,20,26],l:[0,17,4],m:[4,20,0],d:18}]})}};
