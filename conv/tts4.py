@@ -3,12 +3,13 @@
 # Çıktı <paket>_<dil>.mp3 ve .json; biçim conv/v4 ile aynı: {cümle:[başlangıç,süre,[[başlangıç,süre,harf]...]]}
 import sys; sys.path.insert(0,'conv')
 from sayi import yaz
+from parca import ekle
 import sys,json,re,os,time,subprocess,difflib,numpy as np,soundfile as sf,torch,librosa
 from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 from faster_whisper import WhisperModel
 lg,ch,mode,OUT=sys.argv[1:5]; li=['tr','en','ru'].index(lg); os.makedirs(OUT,exist_ok=True); torch.set_num_threads(os.cpu_count()); torch.manual_seed(7)
 SET={'rehber':dict(exaggeration=.6,cfg_weight=.4,temperature=.75),'abla':dict(exaggeration=.65,cfg_weight=.35,temperature=.78),'dede':dict(exaggeration=.6,cfg_weight=.35,temperature=.72),'agabey':dict(exaggeration=.7,cfg_weight=.35,temperature=.78),'cocuk':dict(exaggeration=.7,cfg_weight=.35,temperature=.78)}[mode]
-V=open('game/js/voices.js').read(); V=json.JSONDecoder().raw_decode(V[V.index('=')+1:].lstrip())[0]; L=json.load(open('conv/lines.json'))
+V=open('game/js/voices.js').read(); V=json.JSONDecoder().raw_decode(V[V.index('=')+1:].lstrip())[0]; L=ekle(json.load(open('conv/lines.json')))
 exec('FIX='+open('conv/tts2.py').read().split('\nFIX=')[1].split('\n')[0]); SR=24000
 def norm(s):
     for a,b in FIX[lg]: s=s.replace(a,b)

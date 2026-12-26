@@ -2,7 +2,8 @@
 # python3 conv/yama.py <dil> <ayar>/<paket> ...   conv/ses/<ayar>/<paket>_<dil>.mp3 → conv/v4/   (kayıt yoksa atlar)
 import sys,json,re,os,subprocess,difflib,numpy as np; sys.path.insert(0,'conv'); import vt,sherpa_onnx as so
 from sayi import yaz
-lg=sys.argv[1]; li=['tr','en','ru'].index(lg); L=json.load(open('conv/lines.json')); SR=32000; SID={'abla':0,'dede':9,'agabey':7,'rehber':2}
+from parca import ekle
+lg=sys.argv[1]; li=['tr','en','ru'].index(lg); L=ekle(json.load(open('conv/lines.json'))); SR=32000; SID={'abla':0,'dede':9,'agabey':7,'rehber':2}
 exec('FIX='+open('conv/tts2.py').read().split('\nFIX=')[1].split('\n')[0])
 def norm(s):
     for a,b in FIX[lg]: s=s.replace(a,b)
