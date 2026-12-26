@@ -1,5 +1,5 @@
 import sys,time; sys.path.insert(0,'conv'); from h import *
-ch=int(sys.argv[1]); lang=sys.argv[2]; hero=sys.argv[3]; lim=int(sys.argv[4]) if len(sys.argv)>4 else 400
+ch=int(sys.argv[1]) if sys.argv[1].isdigit() else sys.argv[1]; lang=sys.argv[2]; hero=sys.argv[3]; lim=int(sys.argv[4]) if len(sys.argv)>4 else 400
 p,b,g=start(ch=ch,hero=hero,lang=lang,w=960,h=560,q=int(sys.argv[5]) if len(sys.argv)>5 else 2); g.set_default_timeout(20000)
 n=0; last=None; t0=time.time(); it=0; seen=0
 def st(): return g.evaluate("({o:document.getElementById('obj').hidden?'':document.getElementById('objt').textContent,n:document.getElementById('objn').textContent,s:G.sayOn,goal:!!G.goal,tg:!!G.target,mini:document.getElementById('mini').className+(document.querySelector('#nun')?'nun':document.querySelector('#sbar')?'sew':document.querySelector('.stars')?'stars':document.querySelector('.opt')?'quiz':''),end:!document.getElementById('end').hidden,cap:document.getElementById('capt').textContent.slice(0,40),capv:!document.getElementById('cap').hidden,shot:!!G.shot,p:G.p.o.position.toArray().map(v=>+v.toFixed(1)),got:G.got})")

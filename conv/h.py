@@ -11,6 +11,6 @@ def start(w=1100,h=640,ch=None,mobile=False,hero='girl',lang='tr',q=2,age='s'):
     g.add_init_script("localStorage.setItem('nuryolu_seen',JSON.stringify(Object.fromEntries([...Array(25)].map((_,i)=>['p'+(i+1),1]))))")
     g.goto('http://localhost:8123/game/index.html'); g.wait_for_function('window.READY',timeout=45000); g.evaluate(JS)
     if ch is not None: 
-        g.evaluate(f"(()=>{{const c=document.querySelectorAll('.cd')[{ch}];if(!c.classList.contains('sel'))c.click();document.querySelector('#hb .pri').click()}})()"); g.wait_for_function("!document.querySelector('#igo').disabled",timeout=90000); g.screenshot(path='intro.png'); g.evaluate("document.querySelector('#igo').click()"); g.wait_for_timeout(700)
+        g.evaluate(f"playId('{ch}')") if isinstance(ch,str) else g.evaluate(f"(()=>{{const c=document.querySelectorAll('.cd')[{ch}];if(!c.classList.contains('sel'))c.click();document.querySelector('#hb .pri').click()}})()"); g.wait_for_function("!document.querySelector('#igo').disabled",timeout=90000); g.screenshot(path='intro.png'); g.evaluate("document.querySelector('#igo').click()"); g.wait_for_timeout(700)
     return p,b,g
 def snap(g,n): g.evaluate('shot()'); g.wait_for_timeout(150); g.screenshot(path=n)

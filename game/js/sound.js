@@ -1,5 +1,5 @@
 // Anlatım, müzik, efekt ve doğa sesleri
-import {VOICE} from './voices.js';import {SPR,LEN} from './sprite.js';
+import {VOICE} from './voices.js';import {SPR,LEN} from './sprite.js';import {ARS} from './arapca.js';
 let C,master,wet,amb={},NB,mus;export const opt={voice:true,sfx:true,music:true,rate:1};
 export function unlock(){if(!C){try{C=new (window.AudioContext||window.webkitAudioContext)();master=C.createGain();master.gain.value=opt.sfx?.8:0;const lim=C.createDynamicsCompressor();lim.threshold.value=-10;lim.ratio.value=6;master.connect(lim).connect(C.destination);
   const n=C.sampleRate*1.6|0,ir=C.createBuffer(2,n,C.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);let lp=0;for(let i=0;i<n;i++){const k=i/n;lp+=(Math.random()*2-1-lp)*(.75-.6*k);d[i]=lp*Math.exp(-5.8*k)*(i<C.sampleRate*.012?0:1)}for(const [t,a] of [[.013,.7],[.021,.5],[.034,.42],[.047,.3],[.068,.22]])d[(t+(c?.003:0))*C.sampleRate|0]+=a}const cv=C.createConvolver();cv.buffer=ir;wet=C.createGain();wet.gain.value=.22;wet.connect(cv).connect(master);
@@ -51,6 +51,8 @@ async function utter(me,pack,lang,id){const V=opt.nat&&natural(lang);if(!V)retur
 export async function speak(pack,lang,id){hush();const k=pack+'_'+lang,m=VOICE[k]?.[id];const me=cur={k,id,done:false,on:false};if(!opt.voice)return me;if(await utter(me,pack,lang,id)||me.done&&me.tts)return me;me.done=cur!==me;if(!m||me.done)return me;return run(els[0],me,m)}
 // kelime açıklaması: ana anlatımı bozmadan ikinci kanaldan
 export async function speak2(pack,lang,id){hush2();const k=pack+'_'+lang,m=VOICE[k]?.[id];const me=side={k,id,done:false,on:false};if(await utter(me,pack,lang,id)||me.done&&me.tts)return me;me.done=side!==me;if(!m||me.done)return me;return run(els[1],me,m)}
+// kelimenin Arapça okunuşu: önce yavaş, sonra normal; bitince döner. on(1|2): kaçıncı okuyuş, 0: bitti
+export async function sayAr(id,on){hush2();const m=ARS[id],me=side={k:'arapca',id,done:false,on:false};if(!m||!opt.voice)return me;await run(els[1],me,m);await new Promise(r=>{let p=0;const f=()=>{fin(me,els[1]);const n=me.done||side!==me||!me.on?0:els[1].currentTime-m[0]<m[2]?1:2;if(n!=p)on?.(p=n);n?requestAnimationFrame(f):r()};f()});on?.(0);return me}
 const fin=(v,el)=>{if(v&&v.on&&!v.tts&&!v.pausing&&(el.currentTime>=v.end||el.ended)){el.pause();v.on=false;v.done=true}};
 export const voiceTick=()=>{fin(cur,els[0]);fin(side,els[1])};
 export const hush=()=>{if(cur){if(cur.tts)SY.cancel();cur.on=false;cur.done=true;cur=null}els[0].pause()};

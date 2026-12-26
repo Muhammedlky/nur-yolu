@@ -1,0 +1,3 @@
+// conv/lines.json içindeki metinleri tarayıcı seslendirmesi için game/say/*.json dosyalarına aktarır: node conv/say.mjs [paket...]
+import fs from 'fs';const L=JSON.parse(fs.readFileSync('conv/lines.json'));const only=process.argv.slice(2);
+['tr','en','ru'].forEach((l,i)=>{const f=`game/say/${l}.json`,S=JSON.parse(fs.readFileSync(f));let n=0;for(const k of only.length?only:Object.keys(L)){if(k=='qx'||k=='wx')continue;S[k]??={};for(const q in L[k]){const o=L[k][q],v=o.v=='c'?['c',o.t[i]]:o.t[i];if(JSON.stringify(S[k][q])!==JSON.stringify(v)&&!Array.isArray(S[k][q])){S[k][q]=v;n++}}}fs.writeFileSync(f,JSON.stringify(S));console.log(l,n)});

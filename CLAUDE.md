@@ -22,9 +22,10 @@ Derleme adımı yok; `game/` saf ES modülleri, three.js r160.
 - Ana sayfa iki hâllidir (`#home.gate`): beş kemer kapı (`gates()`, `hero/kapi.jpg`), sonra durakları olan ışıklı yol (`cards()`, `road()`). Filmlerde toplanan yıldızlar `story.js` içinde
 - Görüntü: arazi dokuları `<ad>_h.jpg` (normal + yükseklik), duvar eskimesi `wallM()`, kumaş kıvrımı `folds()`; pahalı kısımlar `FOLD.value` ile yalnız yüksek kalitede açılır
 - `js/main.js` ana sayfa ve akış, `js/game.js` motor, girdi, kalite kademeleri (`g.q` 0/1/2; `g.ig` tümleşik ekran kartı)
-- `js/chapters*.js` oynanabilir bölümler: adem idris nuh hud salih ibrahim lut ismail ishak yakub yusuf suayb musa
+- `js/chapters*.js` oynanabilir bölümler: adem idris nuh hud salih ibrahim lut ismail ishak yakub yusuf suayb musa; siyer: fil (Zemzem kuyusu ve Fil Olayı, `chapters6.js`, `text6.js`). Yeni siyer bölümü `main.js` içindeki `[['s4','fil']]` listesine eklenir
+- `js/arapca.js` kelimelerin harekeli Arapçası ve okunuşu; kart önce Arapçasını iki kez okur (`audio/arapca.mp3`, `conv/arapca.py` üretir), sonra anlamını söyler
 - `js/films1-3.js` film metinleri, `js/film.js` oynatıcı, `js/play.js` canlandırmalar (CAST tablosu her cümleyi bir gösteriye bağlar), `js/sets1-2.js` dekorlar, `js/doku.js` taş, tuğla ve çini dokuları
-- `js/people.js`, `actors.js` insanlar; `optics.js`, `fx.js` ışık, sis, su, yansıma; `cine.js` ana sayfa görüntüleri (`hero/`)
+- `js/people.js`, `actors.js` insanlar; `optics.js`, `fx.js` ışık, sis, su, yansıma (`mirror()` parlak zemin ve küçük su, `wet()` kostik, `thin()` ışık geçiren kumaş, `VolFog` sisteki kandil ışığı); `cine.js` ana sayfa görüntüleri (`hero/`)
 - `js/cihaz.js` tam ekran, yatay kilit, ekranın açık kalması, geri tuşu, kurma; `manifest.webmanifest`, `sw.js` (internetsiz kullanım), `simge/` simgeler (`conv/simge.py`). Telefon ve tablet düzeni `index.html` sonundaki stil bölümünde
 - `js/sound.js` ses. Tarayıcıda "Natural" ses varsa (örneğin Edge) `say/*.json` metnini onunla okur, yoksa `audio/*.mp3`
 - `js/text*.js`, `stories.js`, `lessons.js`, `library.js` üç dilli metinler: dizilerde sıra tr, en, ru
@@ -40,9 +41,9 @@ Derleme adımı yok; `game/` saf ES modülleri, three.js r160.
 - `people.py`, `trees.py`, `tex.py`, `sfx.py`, `music2.py` dış kaynak klasörleri ister (`dl/`, `src/`); çıktıları zaten `game/` içindedir.
 
 ## Sıradaki işler
-1. **Daha doğal ses, ücretsiz:** Chatterbox Multilingual (MIT). `conv/ses_is.json` değişip gönderilince `ses.yml` listedeki paketleri okur ve `conv/ses/<ayar>/` altına koyar; oradan `conv/v4/` içine alınıp `mkvoice.py` çalıştırılır. Denemeler kullanıcıya dinletildi, ses seçimi bekleniyor.
+1. **Ses:** Kullanıcı farklı anlatıcılar istedi. Dört anlatıcı var: rehber, abla, dede, agabey (`conv/ref/`, yapay seslerden üretildi). `conv/ses_is.json` değişip gönderilince `ses.yml` listedeki paketleri okur ve `conv/ses/<ayar>/` altına koyar; `rapor_*.json` bakılır, mp3 ve json `conv/v4/` içine alınır, `mkvoice.py` çalıştırılır, `conv/ses` silinir. Yeni metinlerden sonra `node conv/lines2.mjs` ve `node conv/say.mjs`.
 2. **Daha kaliteli filmler:** GitHub Actions makinelerinde yüksek kalitede kare kare işlenip video olarak eklenmesi. GitHub Pages sitesi en çok 1 GB olabilir.
-3. Siyer oynanabilir bölümleri, sonra Osmanlı ve Türk tarihi bölümleri. (Hz. Musa bölümü yapıldı.)
+3. Siyer oynanabilir bölümleri, sonra Osmanlı ve Türk tarihi bölümleri. (Hz. Musa ile Zemzem ve Fil Olayı bölümleri yapıldı; sırada doğum ve çocukluk, Hira, hicret.)
 
 ## Bilinen sınırlar
 - Depo **herkese açık** (kullanıcının seçimi). Oyun https://muhammedlky.github.io/nur-yolu/ adresinde; `main` dalına `game/` değişikliği gidince `site.yml` günceller. Depoya gizli bilgi koyma.
